@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RotNot — Learn Research Papers via Reels</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="directory-view" class="view">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <span class="brand-mark">RN</span>
+            <div>
+              <h1 class="brand-title">RotNot</h1>
+              <p class="brand-sub">Replace doom-scrolling with research-paper reels</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <div id="global-stats" class="stat-pill">Loading...</div>
+            <a id="playlist-link-btn" class="btn btn-ghost hidden" href="#" target="_blank" rel="noopener">
+              YouTube Playlist
+            </a>
+            <button id="open-graph-btn" class="btn btn-ghost" type="button">
+              Knowledge Graph
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="directory-main">
+        <section class="hero-strip">
+          <h2>Research Paper Library</h2>
+          <p>
+            Pick any paper below to launch its vertical reels ramp—from core intuition to
+            mechanics and paper math.
+          </p>
+        </section>
+
+        <div id="papers-grid" class="papers-grid"></div>
+      </main>
+    </div>
+
+    <div id="player-view" class="view hidden">
+      <header class="player-topbar">
+        <button id="back-btn" class="btn btn-ghost btn-sm" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Papers</span>
+        </button>
+        <div class="player-paper-meta">
+          <div id="player-paper-title" class="player-paper-title"></div>
+          <div id="player-paper-sub" class="player-paper-sub"></div>
+        </div>
+        <div class="player-topbar-right">
+          <label class="toggle-chip" title="Include foundational prerequisite reels">
+            <input id="prereq-toggle" type="checkbox" checked />
+            <span>Prerequisites</span>
+          </label>
+          <button id="mute-btn" class="btn btn-ghost btn-sm" type="button" title="Toggle audio (M)">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>Sound On</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="player-shell">
+        <div id="reels-feed" class="reels-feed" tabindex="0"></div>
+        <aside id="stepper-rail" class="stepper-rail" aria-label="Episode progress"></aside>
+      </div>
+    </div>
+
+    <div id="graph-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" id="graph-modal-backdrop"></div>
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h3>Prerequisite Knowledge Graph</h3>
+            <p class="modal-sub">Ordered from foundational concepts to paper deep dives</p>
+          </div>
+          <button id="close-graph-btn" class="btn btn-ghost btn-sm" type="button" aria-label="Close">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div id="graph-list" class="graph-list"></div>
+      </div>
+    </div>
+
+    <div id="note-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" id="note-modal-backdrop"></div>
+      <div class="modal-card modal-card-sm">
+        <div class="modal-header">
+          <h3>Flag as “Need More”</h3>
+          <button id="close-note-btn" class="btn btn-ghost btn-sm" type="button" aria-label="Close">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="modal-sub">
+          Saved privately in your browser so you can revisit this concept:
+        </p>
+        <textarea
+          id="note-input"
+          class="note-textarea"
+          rows="3"
+          placeholder="e.g. Revisit the math step or review prerequisite..."
+        ></textarea>
+        <div class="modal-actions">
+          <button id="cancel-note-btn" class="btn btn-ghost btn-sm" type="button">Cancel</button>
+          <button id="submit-note-btn" class="btn btn-amber btn-sm" type="button">
+            Save Feedback
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

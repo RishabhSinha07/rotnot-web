@@ -1,0 +1,401 @@
+{
+  "generated_at": "2026-12-26T02:59:51.804040+00:00",
+  "playlist": {
+    "youtube_playlist_id": "PLDIwsiFZv4ro",
+    "youtube_playlist_name": "Research Papers Decoded",
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLDIwsiFZv4ro"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "dot-product",
+        "title": "Dot Product Similarity",
+        "one_liner": "Measures how closely two vectors point in the same direction\u2014the core similarity score behind attention.",
+        "domain_ids": [
+          "ai-llms"
+        ],
+        "tags": [
+          "linear-algebra",
+          "fundamentals",
+          "embeddings"
+        ],
+        "tiers": {
+          "L1": [
+            "dot-product-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "self-attention",
+        "title": "Self-Attention",
+        "one_liner": "Lets every token in a sequence weigh and pull context from every other token in parallel.",
+        "domain_ids": [
+          "ai-llms"
+        ],
+        "tags": [
+          "transformers",
+          "architecture",
+          "attention"
+        ],
+        "tiers": {
+          "L1": [
+            "self-attention-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "qk-vs-ov-circuits",
+        "title": "QK vs. OV Circuits",
+        "one_liner": "Each attention head splits into two jobs: the QK circuit picks where to look, while the OV circuit decides what to write into the answer.",
+        "domain_ids": [
+          "ai-llms"
+        ],
+        "tags": [
+          "transformers",
+          "mechanistic-interpretability",
+          "attention"
+        ],
+        "tiers": {
+          "L1": [
+            "qk-vs-ov-circuits-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "hidden-state-answer-direction",
+        "title": "Answer Direction Extraction",
+        "one_liner": "Subtracting a frozen LLM's hidden state without passages from its state with passages isolates the exact direction contributed by retrieved evidence.",
+        "domain_ids": [
+          "ai-llms"
+        ],
+        "tags": [
+          "rag",
+          "reranking",
+          "hidden-states",
+          "attribution"
+        ],
+        "tiers": {
+          "L2": [
+            "hidden-state-answer-direction-L2-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "ovhead-reranking",
+        "title": "OVHead Reranking",
+        "one_liner": "Scores retrieved passages by positive OV-circuit projections along the answer direction across calibrated deeper attention heads.",
+        "domain_ids": [
+          "ai-llms"
+        ],
+        "tags": [
+          "rag",
+          "reranking",
+          "ov-circuit",
+          "training-free"
+        ],
+        "tiers": {
+          "L3": [
+            "ovhead-reranking-L3-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      }
+    ],
+    "edges": [
+      {
+        "from": "dot-product",
+        "to": "self-attention",
+        "strength": "required"
+      },
+      {
+        "from": "hidden-state-answer-direction",
+        "to": "ovhead-reranking",
+        "strength": "required"
+      },
+      {
+        "from": "qk-vs-ov-circuits",
+        "to": "hidden-state-answer-direction",
+        "strength": "required"
+      },
+      {
+        "from": "qk-vs-ov-circuits",
+        "to": "ovhead-reranking",
+        "strength": "required"
+      },
+      {
+        "from": "self-attention",
+        "to": "qk-vs-ov-circuits",
+        "strength": "required"
+      }
+    ]
+  },
+  "papers": [
+    {
+      "id": "arxiv-2612.34997",
+      "type": "paper",
+      "title": "Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution",
+      "authors": [
+        "Yixuan Tang",
+        "Yi Yang"
+      ],
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2612.34997",
+      "citation_short": "Tang et al., 2026 (arXiv:2612.34997)",
+      "abstract": "Retrieved passages are relevant to a query when they provide the information needed to answer it. Existing training-free LLM rerankers estimate this relevance from query-key (QK) attention scores, assuming that passages receiving higher attention are more relevant. However, QK attention only reflects where the model looks and often favors passages that repeat query terms, whereas the information actually used to form the answer passes through the output-value (OV) circuit. In this work, we propose OVHead, a training-free reranking framework that measures how much each passage contributes to the model's answer through the OV circuit. At test time, OVHead prompts a frozen LLM to generate a brief answer, obtains an answer direction by comparing hidden states with and without the passages, and scores each passage using the positive OV projections of selected attention heads. Experiments across three open-weight LLMs on BEIR and BRIGHT-Pro show that OVHead consistently outperforms training-free baselines in both single-turn reranking and multi-round agentic search, and surpasses strong supervised rerankers on dense retrieval candidates. Overall, our findings show that measuring what an LLM uses, rather than where it looks, offers a faithful signal for training-free reranking.",
+      "domain_ids": [
+        "ai-llms"
+      ],
+      "reels_with_prereqs": [
+        {
+          "reel_id": "dot-product-L1-v1",
+          "concept_id": "dot-product",
+          "concept_title": "Dot Product Similarity",
+          "one_liner": "Measures how closely two vectors point in the same direction\u2014the core similarity score behind attention.",
+          "tier": "L1",
+          "target_duration_sec": 34,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Part 1/5: Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            },
+            {
+              "source_id": "arxiv-1706.03762",
+              "display_text": "Foundation: Attention Is All You Need \u2014 Vaswani et al. (2017)",
+              "url": "https://arxiv.org/abs/1706.03762"
+            }
+          ],
+          "youtube_id": "jvOSglsrrps",
+          "youtube_url": "https://www.youtube.com/shorts/jvOSglsrrps"
+        },
+        {
+          "reel_id": "self-attention-L1-v1",
+          "concept_id": "self-attention",
+          "concept_title": "Self-Attention",
+          "one_liner": "Lets every token in a sequence weigh and pull context from every other token in parallel.",
+          "tier": "L1",
+          "target_duration_sec": 35,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Part 2/5: Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            },
+            {
+              "source_id": "arxiv-1706.03762",
+              "display_text": "Foundation: Attention Is All You Need \u2014 Vaswani et al. (2017)",
+              "url": "https://arxiv.org/abs/1706.03762"
+            }
+          ],
+          "youtube_id": "BKDtHqTEzYE",
+          "youtube_url": "https://www.youtube.com/shorts/BKDtHqTEzYE"
+        },
+        {
+          "reel_id": "qk-vs-ov-circuits-L1-v1",
+          "concept_id": "qk-vs-ov-circuits",
+          "concept_title": "QK vs. OV Circuits",
+          "one_liner": "Each attention head splits into two jobs: the QK circuit picks where to look, while the OV circuit decides what to write into the answer.",
+          "tier": "L1",
+          "target_duration_sec": 38,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            }
+          ],
+          "youtube_id": "tSmU90Oey9Y",
+          "youtube_url": "https://www.youtube.com/shorts/tSmU90Oey9Y"
+        },
+        {
+          "reel_id": "hidden-state-answer-direction-L2-v1",
+          "concept_id": "hidden-state-answer-direction",
+          "concept_title": "Answer Direction Extraction",
+          "one_liner": "Subtracting a frozen LLM's hidden state without passages from its state with passages isolates the exact direction contributed by retrieved evidence.",
+          "tier": "L2",
+          "target_duration_sec": 36,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            }
+          ],
+          "youtube_id": "tlUI35BjTjg",
+          "youtube_url": "https://www.youtube.com/shorts/tlUI35BjTjg"
+        },
+        {
+          "reel_id": "ovhead-reranking-L3-v1",
+          "concept_id": "ovhead-reranking",
+          "concept_title": "OVHead Reranking",
+          "one_liner": "Scores retrieved passages by positive OV-circuit projections along the answer direction across calibrated deeper attention heads.",
+          "tier": "L3",
+          "target_duration_sec": 40,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            }
+          ],
+          "youtube_id": "7htNjbkhi78",
+          "youtube_url": "https://www.youtube.com/shorts/7htNjbkhi78"
+        }
+      ],
+      "reels_paper_only": [
+        {
+          "reel_id": "qk-vs-ov-circuits-L1-v1",
+          "concept_id": "qk-vs-ov-circuits",
+          "concept_title": "QK vs. OV Circuits",
+          "one_liner": "Each attention head splits into two jobs: the QK circuit picks where to look, while the OV circuit decides what to write into the answer.",
+          "tier": "L1",
+          "target_duration_sec": 38,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            }
+          ],
+          "youtube_id": "tSmU90Oey9Y",
+          "youtube_url": "https://www.youtube.com/shorts/tSmU90Oey9Y"
+        },
+        {
+          "reel_id": "hidden-state-answer-direction-L2-v1",
+          "concept_id": "hidden-state-answer-direction",
+          "concept_title": "Answer Direction Extraction",
+          "one_liner": "Subtracting a frozen LLM's hidden state without passages from its state with passages isolates the exact direction contributed by retrieved evidence.",
+          "tier": "L2",
+          "target_duration_sec": 36,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            }
+          ],
+          "youtube_id": "tlUI35BjTjg",
+          "youtube_url": "https://www.youtube.com/shorts/tlUI35BjTjg"
+        },
+        {
+          "reel_id": "ovhead-reranking-L3-v1",
+          "concept_id": "ovhead-reranking",
+          "concept_title": "OVHead Reranking",
+          "one_liner": "Scores retrieved passages by positive OV-circuit projections along the answer direction across calibrated deeper attention heads.",
+          "tier": "L3",
+          "target_duration_sec": 40,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            }
+          ],
+          "youtube_id": "7htNjbkhi78",
+          "youtube_url": "https://www.youtube.com/shorts/7htNjbkhi78"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-1706.03762",
+      "type": "paper",
+      "title": "Attention Is All You Need",
+      "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar",
+        "Jakob Uszkoreit",
+        "Llion Jones",
+        "Aidan N. Gomez",
+        "Lukasz Kaiser",
+        "Illia Polosukhin"
+      ],
+      "year": 2017,
+      "url": "https://arxiv.org/abs/1706.03762",
+      "citation_short": "Vaswani et al., 2017 (arXiv:1706.03762)",
+      "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms.",
+      "domain_ids": [
+        "ai-llms"
+      ],
+      "reels_with_prereqs": [
+        {
+          "reel_id": "dot-product-L1-v1",
+          "concept_id": "dot-product",
+          "concept_title": "Dot Product Similarity",
+          "one_liner": "Measures how closely two vectors point in the same direction\u2014the core similarity score behind attention.",
+          "tier": "L1",
+          "target_duration_sec": 34,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Part 1/5: Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            },
+            {
+              "source_id": "arxiv-1706.03762",
+              "display_text": "Foundation: Attention Is All You Need \u2014 Vaswani et al. (2017)",
+              "url": "https://arxiv.org/abs/1706.03762"
+            }
+          ],
+          "youtube_id": "jvOSglsrrps",
+          "youtube_url": "https://www.youtube.com/shorts/jvOSglsrrps"
+        },
+        {
+          "reel_id": "self-attention-L1-v1",
+          "concept_id": "self-attention",
+          "concept_title": "Self-Attention",
+          "one_liner": "Lets every token in a sequence weigh and pull context from every other token in parallel.",
+          "tier": "L1",
+          "target_duration_sec": 35,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Part 2/5: Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            },
+            {
+              "source_id": "arxiv-1706.03762",
+              "display_text": "Foundation: Attention Is All You Need \u2014 Vaswani et al. (2017)",
+              "url": "https://arxiv.org/abs/1706.03762"
+            }
+          ],
+          "youtube_id": "BKDtHqTEzYE",
+          "youtube_url": "https://www.youtube.com/shorts/BKDtHqTEzYE"
+        }
+      ],
+      "reels_paper_only": [
+        {
+          "reel_id": "self-attention-L1-v1",
+          "concept_id": "self-attention",
+          "concept_title": "Self-Attention",
+          "one_liner": "Lets every token in a sequence weigh and pull context from every other token in parallel.",
+          "tier": "L1",
+          "target_duration_sec": 35,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Part 2/5: Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            },
+            {
+              "source_id": "arxiv-1706.03762",
+              "display_text": "Foundation: Attention Is All You Need \u2014 Vaswani et al. (2017)",
+              "url": "https://arxiv.org/abs/1706.03762"
+            }
+          ],
+          "youtube_id": "BKDtHqTEzYE",
+          "youtube_url": "https://www.youtube.com/shorts/BKDtHqTEzYE"
+        }
+      ]
+    }
+  ]
+}
