@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T03:20:05.483940+00:00",
+  "generated_at": "2026-12-26T03:29:57.251317+00:00",
   "playlist": {
     "youtube_playlist_id": "PLDIwsiFZv4ro",
     "youtube_playlist_name": "Research Papers Decoded",
@@ -48,6 +48,27 @@
         "highest_tier": null
       },
       {
+        "id": "gpu-memory-hierarchy",
+        "title": "GPU Memory Wall (HBM vs. SRAM)",
+        "one_liner": "Standard attention is bottlenecked by slow GPU HBM reads and writes rather than math FLOPs, starving compute cores while tiny on-chip SRAM sits 10x faster.",
+        "domain_ids": [
+          "ai-llms"
+        ],
+        "tags": [
+          "gpu",
+          "systems",
+          "io-awareness",
+          "attention"
+        ],
+        "tiers": {
+          "L1": [
+            "gpu-memory-hierarchy-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
         "id": "qk-vs-ov-circuits",
         "title": "QK vs. OV Circuits",
         "one_liner": "Each attention head splits into two jobs: the QK circuit picks where to look, while the OV circuit decides what to write into the answer.",
@@ -62,6 +83,27 @@
         "tiers": {
           "L1": [
             "qk-vs-ov-circuits-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "online-softmax-tiling",
+        "title": "Tiling & Online Softmax",
+        "one_liner": "Splits Q, K, and V into SRAM-sized tiles and rescales running softmax statistics on the fly so exact attention never materializes the N x N matrix in HBM.",
+        "domain_ids": [
+          "ai-llms"
+        ],
+        "tags": [
+          "flash-attention",
+          "softmax",
+          "tiling",
+          "gpu"
+        ],
+        "tiers": {
+          "L2": [
+            "online-softmax-tiling-L2-v1"
           ]
         },
         "status": "unseen",
@@ -83,6 +125,27 @@
         "tiers": {
           "L2": [
             "hidden-state-answer-direction-L2-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "flash-attention",
+        "title": "FlashAttention: IO-Aware Exact Attention",
+        "one_liner": "Fuses tiled forward attention with on-chip backward recomputation to cut HBM accesses up to 9x, achieving linear memory and 3x faster GPT-2 training.",
+        "domain_ids": [
+          "ai-llms"
+        ],
+        "tags": [
+          "flash-attention",
+          "transformers",
+          "systems",
+          "long-context"
+        ],
+        "tiers": {
+          "L3": [
+            "flash-attention-L3-v1"
           ]
         },
         "status": "unseen",
@@ -117,8 +180,23 @@
         "strength": "required"
       },
       {
+        "from": "gpu-memory-hierarchy",
+        "to": "flash-attention",
+        "strength": "required"
+      },
+      {
+        "from": "gpu-memory-hierarchy",
+        "to": "online-softmax-tiling",
+        "strength": "required"
+      },
+      {
         "from": "hidden-state-answer-direction",
         "to": "ovhead-reranking",
+        "strength": "required"
+      },
+      {
+        "from": "online-softmax-tiling",
+        "to": "flash-attention",
         "strength": "required"
       },
       {
@@ -129,6 +207,11 @@
       {
         "from": "qk-vs-ov-circuits",
         "to": "ovhead-reranking",
+        "strength": "required"
+      },
+      {
+        "from": "self-attention",
+        "to": "gpu-memory-hierarchy",
         "strength": "required"
       },
       {
@@ -302,6 +385,175 @@
           ],
           "youtube_id": "7htNjbkhi78",
           "youtube_url": "https://www.youtube.com/shorts/7htNjbkhi78"
+        }
+      ]
+    },
+    {
+      "id": "arxiv-2205.14135",
+      "type": "paper",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "authors": [
+        "Tri Dao",
+        "Daniel Y. Fu",
+        "Stefano Ermon",
+        "Atri Rudra",
+        "Christopher R\u00e9"
+      ],
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2205.14135",
+      "citation_short": "Dao et al., 2022 (arXiv:2205.14135)",
+      "abstract": "Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length. Approximate attention methods have attempted to address this problem by trading off model quality to reduce the compute complexity, but often do not achieve wall-clock speedup. We argue that a missing principle is making attention algorithms IO-aware -- accounting for reads and writes between levels of GPU memory. We propose FlashAttention, an IO-aware exact attention algorithm that uses tiling to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM. We analyze the IO complexity of FlashAttention, showing that it requires fewer HBM accesses than standard attention, and is optimal for a range of SRAM sizes. We also extend FlashAttention to block-sparse attention, yielding an approximate attention algorithm that is faster than any existing approximate attention method. FlashAttention trains Transformers faster than existing baselines: 15% end-to-end wall-clock speedup on BERT-large (seq. length 512) compared to the MLPerf 1.1 training speed record, 3$\\times$ speedup on GPT-2 (seq. length 1K), and 2.4$\\times$ speedup on long-range arena (seq. length 1K-4K). FlashAttention and block-sparse FlashAttention enable longer context in Transformers, yielding higher quality models (0.7 better perplexity on GPT-2 and 6.4 points of lift on long-document classification) and entirely new capabilities: the first Transformers to achieve better-than-chance performance on the Path-X challenge (seq. length 16K, 61.4% accuracy) and Path-256 (seq. length 64K, 63.1% accuracy).",
+      "domain_ids": [
+        "ai-llms"
+      ],
+      "reels_with_prereqs": [
+        {
+          "reel_id": "dot-product-L1-v1",
+          "concept_id": "dot-product",
+          "concept_title": "Dot Product Similarity",
+          "one_liner": "Measures how closely two vectors point in the same direction\u2014the core similarity score behind attention.",
+          "tier": "L1",
+          "target_duration_sec": 34,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Part 1/5: Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            },
+            {
+              "source_id": "arxiv-1706.03762",
+              "display_text": "Foundation: Attention Is All You Need \u2014 Vaswani et al. (2017)",
+              "url": "https://arxiv.org/abs/1706.03762"
+            }
+          ],
+          "youtube_id": "jvOSglsrrps",
+          "youtube_url": "https://www.youtube.com/shorts/jvOSglsrrps"
+        },
+        {
+          "reel_id": "self-attention-L1-v1",
+          "concept_id": "self-attention",
+          "concept_title": "Self-Attention",
+          "one_liner": "Lets every token in a sequence weigh and pull context from every other token in parallel.",
+          "tier": "L1",
+          "target_duration_sec": 35,
+          "credits": [
+            {
+              "source_id": "arxiv-2612.34997",
+              "display_text": "Part 2/5: Looking Is Not Using \u2014 Tang & Yang (2026, arXiv:2612.34997)",
+              "url": "https://arxiv.org/abs/2612.34997"
+            },
+            {
+              "source_id": "arxiv-1706.03762",
+              "display_text": "Foundation: Attention Is All You Need \u2014 Vaswani et al. (2017)",
+              "url": "https://arxiv.org/abs/1706.03762"
+            }
+          ],
+          "youtube_id": "BKDtHqTEzYE",
+          "youtube_url": "https://www.youtube.com/shorts/BKDtHqTEzYE"
+        },
+        {
+          "reel_id": "gpu-memory-hierarchy-L1-v1",
+          "concept_id": "gpu-memory-hierarchy",
+          "concept_title": "GPU Memory Wall (HBM vs. SRAM)",
+          "one_liner": "Standard attention is bottlenecked by slow GPU HBM reads and writes rather than math FLOPs, starving compute cores while tiny on-chip SRAM sits 10x faster.",
+          "tier": "L1",
+          "target_duration_sec": 38,
+          "credits": [
+            {
+              "source_id": "arxiv-2205.14135",
+              "display_text": "FlashAttention \u2014 Dao et al. (2022, arXiv:2205.14135)",
+              "url": "https://arxiv.org/abs/2205.14135"
+            }
+          ],
+          "youtube_id": "B2qIVKLuYrc",
+          "youtube_url": "https://www.youtube.com/shorts/B2qIVKLuYrc"
+        },
+        {
+          "reel_id": "online-softmax-tiling-L2-v1",
+          "concept_id": "online-softmax-tiling",
+          "concept_title": "Tiling & Online Softmax",
+          "one_liner": "Splits Q, K, and V into SRAM-sized tiles and rescales running softmax statistics on the fly so exact attention never materializes the N x N matrix in HBM.",
+          "tier": "L2",
+          "target_duration_sec": 40,
+          "credits": [
+            {
+              "source_id": "arxiv-2205.14135",
+              "display_text": "FlashAttention \u2014 Dao et al. (2022, arXiv:2205.14135)",
+              "url": "https://arxiv.org/abs/2205.14135"
+            }
+          ],
+          "youtube_id": "L44jWEvmIzg",
+          "youtube_url": "https://www.youtube.com/shorts/L44jWEvmIzg"
+        },
+        {
+          "reel_id": "flash-attention-L3-v1",
+          "concept_id": "flash-attention",
+          "concept_title": "FlashAttention: IO-Aware Exact Attention",
+          "one_liner": "Fuses tiled forward attention with on-chip backward recomputation to cut HBM accesses up to 9x, achieving linear memory and 3x faster GPT-2 training.",
+          "tier": "L3",
+          "target_duration_sec": 42,
+          "credits": [
+            {
+              "source_id": "arxiv-2205.14135",
+              "display_text": "FlashAttention \u2014 Dao et al. (2022, arXiv:2205.14135)",
+              "url": "https://arxiv.org/abs/2205.14135"
+            }
+          ],
+          "youtube_id": "uA60rLMabH0",
+          "youtube_url": "https://www.youtube.com/shorts/uA60rLMabH0"
+        }
+      ],
+      "reels_paper_only": [
+        {
+          "reel_id": "gpu-memory-hierarchy-L1-v1",
+          "concept_id": "gpu-memory-hierarchy",
+          "concept_title": "GPU Memory Wall (HBM vs. SRAM)",
+          "one_liner": "Standard attention is bottlenecked by slow GPU HBM reads and writes rather than math FLOPs, starving compute cores while tiny on-chip SRAM sits 10x faster.",
+          "tier": "L1",
+          "target_duration_sec": 38,
+          "credits": [
+            {
+              "source_id": "arxiv-2205.14135",
+              "display_text": "FlashAttention \u2014 Dao et al. (2022, arXiv:2205.14135)",
+              "url": "https://arxiv.org/abs/2205.14135"
+            }
+          ],
+          "youtube_id": "B2qIVKLuYrc",
+          "youtube_url": "https://www.youtube.com/shorts/B2qIVKLuYrc"
+        },
+        {
+          "reel_id": "online-softmax-tiling-L2-v1",
+          "concept_id": "online-softmax-tiling",
+          "concept_title": "Tiling & Online Softmax",
+          "one_liner": "Splits Q, K, and V into SRAM-sized tiles and rescales running softmax statistics on the fly so exact attention never materializes the N x N matrix in HBM.",
+          "tier": "L2",
+          "target_duration_sec": 40,
+          "credits": [
+            {
+              "source_id": "arxiv-2205.14135",
+              "display_text": "FlashAttention \u2014 Dao et al. (2022, arXiv:2205.14135)",
+              "url": "https://arxiv.org/abs/2205.14135"
+            }
+          ],
+          "youtube_id": "L44jWEvmIzg",
+          "youtube_url": "https://www.youtube.com/shorts/L44jWEvmIzg"
+        },
+        {
+          "reel_id": "flash-attention-L3-v1",
+          "concept_id": "flash-attention",
+          "concept_title": "FlashAttention: IO-Aware Exact Attention",
+          "one_liner": "Fuses tiled forward attention with on-chip backward recomputation to cut HBM accesses up to 9x, achieving linear memory and 3x faster GPT-2 training.",
+          "tier": "L3",
+          "target_duration_sec": 42,
+          "credits": [
+            {
+              "source_id": "arxiv-2205.14135",
+              "display_text": "FlashAttention \u2014 Dao et al. (2022, arXiv:2205.14135)",
+              "url": "https://arxiv.org/abs/2205.14135"
+            }
+          ],
+          "youtube_id": "uA60rLMabH0",
+          "youtube_url": "https://www.youtube.com/shorts/uA60rLMabH0"
         }
       ]
     },
