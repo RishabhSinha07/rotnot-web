@@ -341,7 +341,7 @@ async function openPaper(sourceId, pushHash = true) {
       const st = conceptStatus(r.concept_id);
       const isUnderstood = st === "understood" || st === "mastered";
       const isNeedMore = st === "need_more";
-      const ytEmbedBase = `https://www.youtube.com/embed/${encodeURIComponent(r.youtube_id)}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&loop=1&playlist=${encodeURIComponent(r.youtube_id)}`;
+      const ytEmbedBase = `https://www.youtube.com/embed/${encodeURIComponent(r.youtube_id)}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3&loop=1&playlist=${encodeURIComponent(r.youtube_id)}`;
       const creditsHtml = (r.credits || [])
         .map(
           (c) =>
@@ -391,6 +391,15 @@ async function openPaper(sourceId, pushHash = true) {
               ${creditsHtml}
               <a class="credit-link" href="${escapeHtml(r.youtube_url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;">
                 <span>Open on YouTube</span>${ICONS.external}
+              </a>
+            </div>
+
+            <div class="mobile-credit-row">
+              <a class="credit-link" href="${escapeHtml(paper.url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;">
+                <span>${escapeHtml(paper.citation_short)}</span>${ICONS.external}
+              </a>
+              <a class="credit-link" href="${escapeHtml(r.youtube_url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;flex-shrink:0;">
+                <span>YouTube</span>${ICONS.external}
               </a>
             </div>
           </div>
