@@ -581,6 +581,34 @@ body::before {
   border: 0;
 }
 
+.unmute-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(12, 12, 14, 0.84);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+
+.unmute-pill:hover {
+  background: rgba(25, 25, 30, 0.94);
+}
+
+.unmute-pill:active {
+  transform: scale(0.96);
+}
+
 .video-pause-badge {
   position: absolute;
   inset: 0;

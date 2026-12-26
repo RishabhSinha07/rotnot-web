@@ -14,6 +14,10 @@ const ICONS = {
   external: `<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
 };
 
+const IS_TOUCH_DEVICE =
+  typeof window !== "undefined" &&
+  (window.matchMedia?.("(pointer: coarse)")?.matches || navigator.maxTouchPoints > 0);
+
 const state = {
   catalog: null,
   mastery: loadMastery(),
@@ -21,10 +25,29 @@ const state = {
   activeReels: [],
   activeIndex: 0,
   includePrereqs: true,
-  muted: false,
+  // Mobile browsers block unmuted autoplay on first scroll; start muted on touch devices
+  muted: IS_TOUCH_DEVICE,
   pendingNoteReel: null,
   observer: null,
+  ytPlayers: new Map(),
 };
+
+let ytApiPromise = null;
+function loadYouTubeApi() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise((resolve) => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof prev === "function") prev();
+      resolve(window.YT);
+    };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  });
+  return ytApiPromise;
+}
 
 const els = {
   directoryView: document.getElementById("directory-view"),
@@ -201,17 +224,32 @@ async function renderDirectory() {
 }
 
 /* ---------- View 2: Vertical Scrollable YouTube Reels Player ---------- */
-function sendYtCommand(iframe, func) {
-  if (!iframe || !iframe.contentWindow) return;
-  iframe.contentWindow.postMessage(
-    JSON.stringify({ event: "command", func, args: [] }),
-    "*"
-  );
+function destroyYtPlayers() {
+  for (const entry of state.ytPlayers.values()) {
+    try {
+      entry.player?.destroy?.();
+    } catch {
+      // Ignore destroy errors
+    }
+  }
+  state.ytPlayers.clear();
 }
 
 function pauseAllVideos() {
-  els.reelsFeed.querySelectorAll("iframe.reel-iframe").forEach((f) => {
-    sendYtCommand(f, "pauseVideo");
+  for (const entry of state.ytPlayers.values()) {
+    if (entry.ready) {
+      try {
+        entry.player.pauseVideo();
+      } catch {
+        // Ignore
+      }
+    }
+  }
+}
+
+function syncUnmutePills() {
+  els.reelsFeed.querySelectorAll(".unmute-pill").forEach((pill) => {
+    pill.classList.toggle("hidden", !state.muted);
   });
 }
 
@@ -219,9 +257,20 @@ function updateMuteButton() {
   els.muteBtn.innerHTML = state.muted
     ? `${ICONS.soundOff}<span>Muted</span>`
     : `${ICONS.soundOn}<span>Sound On</span>`;
-  els.reelsFeed.querySelectorAll("iframe.reel-iframe").forEach((f) => {
-    sendYtCommand(f, state.muted ? "mute" : "unMute");
-  });
+  syncUnmutePills();
+  const activeEntry = state.ytPlayers.get(state.activeIndex);
+  if (activeEntry && activeEntry.ready) {
+    try {
+      if (state.muted) {
+        activeEntry.player.mute();
+      } else {
+        activeEntry.player.unMute();
+        activeEntry.player.playVideo();
+      }
+    } catch {
+      // Ignore
+    }
+  }
 }
 
 function renderStepper() {
@@ -261,26 +310,83 @@ function scrollToReel(idx) {
   if (slide) slide.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function playEntry(entry) {
+  if (!entry || !entry.ready) return;
+  try {
+    // Always start muted first so mobile Safari/Chrome never block first-scroll autoplay
+    entry.player.mute();
+    entry.player.playVideo();
+    if (!state.muted) {
+      entry.player.unMute();
+    }
+  } catch {
+    // Ignore
+  }
+}
+
+function mountYouTubePlayer(idx, videoId) {
+  if (state.ytPlayers.has(idx)) return;
+  const targetId = `yt-player-${idx}`;
+  if (!document.getElementById(targetId)) return;
+
+  const entry = { player: null, ready: false };
+  state.ytPlayers.set(idx, entry);
+
+  loadYouTubeApi().then((YT) => {
+    if (state.ytPlayers.get(idx) !== entry) return;
+    entry.player = new YT.Player(targetId, {
+      videoId,
+      width: "100%",
+      height: "100%",
+      playerVars: {
+        autoplay: idx === state.activeIndex ? 1 : 0,
+        mute: 1,
+        playsinline: 1,
+        rel: 0,
+        modestbranding: 1,
+        cc_load_policy: 0,
+        iv_load_policy: 3,
+        loop: 1,
+        playlist: videoId,
+      },
+      events: {
+        onReady: () => {
+          entry.ready = true;
+          const iframe = entry.player.getIframe?.();
+          if (iframe) iframe.classList.add("reel-iframe");
+          if (idx === state.activeIndex) {
+            playEntry(entry);
+          } else {
+            entry.player.pauseVideo();
+          }
+        },
+      },
+    });
+  });
+}
+
 function activateReel(idx) {
   state.activeIndex = idx;
   renderStepper();
 
-  const slides = els.reelsFeed.querySelectorAll(".reel-slide");
-  slides.forEach((slide, i) => {
-    const iframe = slide.querySelector("iframe.reel-iframe");
-    if (!iframe) return;
-    const baseSrc = iframe.getAttribute("data-embed-src");
+  // Mount active reel + prefetch the next reel so scrolling feels instantaneous
+  const activeReel = state.activeReels[idx];
+  if (activeReel?.youtube_id) mountYouTubePlayer(idx, activeReel.youtube_id);
+  const nextReel = state.activeReels[idx + 1];
+  if (nextReel?.youtube_id) mountYouTubePlayer(idx + 1, nextReel.youtube_id);
+
+  for (const [i, entry] of state.ytPlayers.entries()) {
+    if (!entry.ready) continue;
     if (i === idx) {
-      if (!iframe.src) {
-        iframe.src = `${baseSrc}&autoplay=1&mute=${state.muted ? 1 : 0}`;
-      } else {
-        sendYtCommand(iframe, state.muted ? "mute" : "unMute");
-        sendYtCommand(iframe, "playVideo");
+      playEntry(entry);
+    } else {
+      try {
+        entry.player.pauseVideo();
+      } catch {
+        // Ignore
       }
-    } else if (iframe.src) {
-      sendYtCommand(iframe, "pauseVideo");
     }
-  });
+  }
 }
 
 function recordLocalFeedback(reel, action, note = null) {
@@ -335,13 +441,15 @@ async function openPaper(sourceId, pushHash = true) {
     return;
   }
 
+  destroyYtPlayers();
+  updateMuteButton();
+
   const total = state.activeReels.length;
   els.reelsFeed.innerHTML = state.activeReels
     .map((r, idx) => {
       const st = conceptStatus(r.concept_id);
       const isUnderstood = st === "understood" || st === "mastered";
       const isNeedMore = st === "need_more";
-      const ytEmbedBase = `https://www.youtube.com/embed/${encodeURIComponent(r.youtube_id)}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3&loop=1&playlist=${encodeURIComponent(r.youtube_id)}`;
       const creditsHtml = (r.credits || [])
         .map(
           (c) =>
@@ -352,13 +460,10 @@ async function openPaper(sourceId, pushHash = true) {
       return `
         <section class="reel-slide" data-index="${idx}" data-reel-id="${escapeHtml(r.reel_id)}">
           <div class="reel-video-frame">
-            <iframe
-              class="reel-iframe"
-              data-embed-src="${ytEmbedBase}"
-              title="${escapeHtml(r.concept_title)}"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            ></iframe>
+            <div id="yt-player-${idx}" class="reel-iframe"></div>
+            <button class="unmute-pill ${state.muted ? "" : "hidden"}" data-action="unmute" type="button">
+              ${ICONS.soundOff}<span>Tap for sound</span>
+            </button>
           </div>
 
           <div class="reel-side-panel">
@@ -419,6 +524,10 @@ async function openPaper(sourceId, pushHash = true) {
 
   els.reelsFeed.querySelectorAll(".reel-slide").forEach((slide, idx) => {
     const reel = state.activeReels[idx];
+    slide.querySelector('[data-action="unmute"]')?.addEventListener("click", () => {
+      state.muted = false;
+      updateMuteButton();
+    });
     slide.querySelector('[data-action="understood"]').addEventListener("click", () => {
       recordLocalFeedback(reel, "understood");
     });
@@ -452,6 +561,7 @@ async function openPaper(sourceId, pushHash = true) {
 
 function showDirectory(pushHash = true) {
   pauseAllVideos();
+  destroyYtPlayers();
   if (state.observer) state.observer.disconnect();
   state.activePaperId = null;
   if (pushHash) window.location.hash = "#/";
