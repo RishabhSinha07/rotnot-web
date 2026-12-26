@@ -12,6 +12,9 @@ const ICONS = {
   arrowDown: `<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
   arrowRight: `<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
   external: `<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+  expand: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`,
+  compress: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`,
+  play: `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
 };
 
 const IS_TOUCH_DEVICE =
@@ -27,6 +30,7 @@ const state = {
   includePrereqs: true,
   // Mobile browsers block unmuted autoplay on first scroll; start muted on touch devices
   muted: IS_TOUCH_DEVICE,
+  fullscreen: false,
   pendingNoteReel: null,
   observer: null,
   ytPlayers: new Map(),
@@ -59,6 +63,7 @@ const els = {
   playerPaperTitle: document.getElementById("player-paper-title"),
   playerPaperSub: document.getElementById("player-paper-sub"),
   prereqToggle: document.getElementById("prereq-toggle"),
+  fullscreenBtn: document.getElementById("fullscreen-btn"),
   muteBtn: document.getElementById("mute-btn"),
   reelsFeed: document.getElementById("reels-feed"),
   stepperRail: document.getElementById("stepper-rail"),
@@ -251,6 +256,34 @@ function syncUnmutePills() {
   els.reelsFeed.querySelectorAll(".unmute-pill").forEach((pill) => {
     pill.classList.toggle("hidden", !state.muted);
   });
+  els.reelsFeed.querySelectorAll('[data-action="fs-mute"]').forEach((btn) => {
+    btn.innerHTML = state.muted ? ICONS.soundOff : ICONS.soundOn;
+    btn.setAttribute("aria-label", state.muted ? "Unmute" : "Mute");
+  });
+}
+
+function setFullscreen(enabled) {
+  state.fullscreen = Boolean(enabled);
+  els.playerView.classList.toggle("is-fullscreen", state.fullscreen);
+  if (els.fullscreenBtn) {
+    els.fullscreenBtn.innerHTML = state.fullscreen
+      ? `${ICONS.compress}<span>Exit</span>`
+      : `${ICONS.expand}<span>Full</span>`;
+  }
+  if (state.fullscreen) {
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      els.playerView.requestFullscreen?.().catch(() => {
+        // iOS Safari falls back gracefully to CSS fixed 100dvh fullscreen
+      });
+    }
+  } else if (document.fullscreenElement) {
+    document.exitFullscreen?.().catch(() => {});
+  }
+  // Keep current reel aligned cleanly after layout viewport changes
+  requestAnimationFrame(() => {
+    const slide = els.reelsFeed.querySelector(`.reel-slide[data-index="${state.activeIndex}"]`);
+    if (slide) slide.scrollIntoView({ behavior: "instant", block: "start" });
+  });
 }
 
 function updateMuteButton() {
@@ -342,6 +375,7 @@ function mountYouTubePlayer(idx, videoId) {
         autoplay: idx === state.activeIndex ? 1 : 0,
         mute: 1,
         playsinline: 1,
+        fs: 0,
         rel: 0,
         modestbranding: 1,
         cc_load_policy: 0,
@@ -368,6 +402,7 @@ function mountYouTubePlayer(idx, videoId) {
 function activateReel(idx) {
   state.activeIndex = idx;
   renderStepper();
+  els.reelsFeed.querySelectorAll('[data-role="pause-badge"]').forEach((b) => b.classList.remove("visible"));
 
   // Mount active reel + prefetch the next reel so scrolling feels instantaneous
   const activeReel = state.activeReels[idx];
@@ -405,6 +440,8 @@ function recordLocalFeedback(reel, action, note = null) {
   if (slide) {
     slide.querySelector('[data-action="understood"]')?.classList.toggle("active", action === "understood");
     slide.querySelector('[data-action="need_more"]')?.classList.toggle("active", action === "need_more");
+    slide.querySelector('[data-action="fs-understood"]')?.classList.toggle("active-green", action === "understood");
+    slide.querySelector('[data-action="fs-need_more"]')?.classList.toggle("active-amber", action === "need_more");
   }
   renderStepper();
   showToast(
@@ -461,9 +498,46 @@ async function openPaper(sourceId, pushHash = true) {
         <section class="reel-slide" data-index="${idx}" data-reel-id="${escapeHtml(r.reel_id)}">
           <div class="reel-video-frame">
             <div id="yt-player-${idx}" class="reel-iframe"></div>
+            <div class="reel-touch-shield" data-action="touch-shield" aria-label="Swipe to scroll reels or tap to play/pause"></div>
+            <div class="video-pause-badge" data-role="pause-badge">
+              <div class="video-pause-circle">${ICONS.play}</div>
+            </div>
+            <button class="fs-corner-btn" data-action="enter-fs" type="button" aria-label="Full screen">
+              ${ICONS.expand}
+            </button>
             <button class="unmute-pill ${state.muted ? "" : "hidden"}" data-action="unmute" type="button">
               ${ICONS.soundOff}<span>Tap for sound</span>
             </button>
+          </div>
+
+          <div class="fs-overlay">
+            <div class="fs-top-bar">
+              <button class="fs-exit-btn" data-action="exit-fs" type="button" aria-label="Exit full screen">
+                ${ICONS.compress}<span>Exit</span>
+              </button>
+              <span class="fs-part-pill">Part ${idx + 1} / ${total}</span>
+            </div>
+            <div class="fs-right-rail">
+              <button class="fs-fab" data-action="fs-mute" type="button" aria-label="Toggle sound">
+                ${state.muted ? ICONS.soundOff : ICONS.soundOn}
+              </button>
+              <button class="fs-fab ${isUnderstood ? "active-green" : ""}" data-action="fs-understood" type="button" aria-label="Mark understood">
+                ${ICONS.check}
+              </button>
+              <button class="fs-fab ${isNeedMore ? "active-amber" : ""}" data-action="fs-need_more" type="button" aria-label="Flag need more">
+                ${ICONS.help}
+              </button>
+              <div class="fs-fab-divider"></div>
+              <button class="fs-fab" data-nav="fs-prev" type="button" aria-label="Previous reel" ${idx === 0 ? "disabled" : ""}>
+                ${ICONS.arrowUp}
+              </button>
+              <button class="fs-fab" data-nav="fs-next" type="button" aria-label="Next reel" ${idx === total - 1 ? "disabled" : ""}>
+                ${ICONS.arrowDown}
+              </button>
+            </div>
+            <div class="fs-bottom-meta">
+              <div class="fs-bottom-title">${escapeHtml(r.concept_title)}</div>
+            </div>
           </div>
 
           <div class="reel-side-panel">
@@ -524,21 +598,109 @@ async function openPaper(sourceId, pushHash = true) {
 
   els.reelsFeed.querySelectorAll(".reel-slide").forEach((slide, idx) => {
     const reel = state.activeReels[idx];
+    const pauseBadge = slide.querySelector('[data-role="pause-badge"]');
+    const togglePlayOrUnmute = () => {
+      const entry = state.ytPlayers.get(idx);
+      if (state.muted && IS_TOUCH_DEVICE) {
+        state.muted = false;
+        updateMuteButton();
+        pauseBadge?.classList.remove("visible");
+        return;
+      }
+      if (!entry || !entry.ready) return;
+      try {
+        const playerState = entry.player.getPlayerState?.();
+        if (playerState === 1) {
+          entry.player.pauseVideo();
+          pauseBadge?.classList.add("visible");
+        } else {
+          entry.player.playVideo();
+          pauseBadge?.classList.remove("visible");
+        }
+      } catch {
+        // Ignore
+      }
+    };
+
+    // Transparent gesture shield over the YouTube iframe:
+    // - Vertical swipe passes straight through (touch-action: pan-y) so scrolling works in normal & full-screen!
+    // - Clean tap toggles play/pause (or unmutes on first touch).
+    const shield = slide.querySelector('[data-action="touch-shield"]');
+    if (shield) {
+      let touchStartY = 0;
+      let touchStartX = 0;
+      let touchMoved = false;
+      shield.addEventListener(
+        "touchstart",
+        (e) => {
+          const t = e.touches[0];
+          if (!t) return;
+          touchStartY = t.clientY;
+          touchStartX = t.clientX;
+          touchMoved = false;
+        },
+        { passive: true }
+      );
+      shield.addEventListener(
+        "touchmove",
+        (e) => {
+          const t = e.touches[0];
+          if (!t) return;
+          if (Math.abs(t.clientY - touchStartY) > 10 || Math.abs(t.clientX - touchStartX) > 10) {
+            touchMoved = true;
+          }
+        },
+        { passive: true }
+      );
+      shield.addEventListener(
+        "touchend",
+        (e) => {
+          if (touchMoved) {
+            const t = e.changedTouches[0];
+            if (t) {
+              const dy = touchStartY - t.clientY;
+              if (Math.abs(dy) > 48) {
+                scrollToReel(dy > 0 ? idx + 1 : idx - 1);
+              }
+            }
+            return;
+          }
+          e.preventDefault();
+          togglePlayOrUnmute();
+        },
+        { passive: false }
+      );
+      shield.addEventListener("click", () => {
+        if (!IS_TOUCH_DEVICE) togglePlayOrUnmute();
+      });
+    }
+
     slide.querySelector('[data-action="unmute"]')?.addEventListener("click", () => {
       state.muted = false;
       updateMuteButton();
     });
-    slide.querySelector('[data-action="understood"]').addEventListener("click", () => {
-      recordLocalFeedback(reel, "understood");
+    slide.querySelector('[data-action="enter-fs"]')?.addEventListener("click", () => setFullscreen(true));
+    slide.querySelector('[data-action="exit-fs"]')?.addEventListener("click", () => setFullscreen(false));
+    slide.querySelector('[data-action="fs-mute"]')?.addEventListener("click", () => {
+      state.muted = !state.muted;
+      updateMuteButton();
     });
-    slide.querySelector('[data-action="need_more"]').addEventListener("click", () => {
+    const markUnderstood = () => recordLocalFeedback(reel, "understood");
+    const openNeedMore = () => {
+      if (state.fullscreen) setFullscreen(false);
       state.pendingNoteReel = reel;
       els.noteInput.value = "";
       els.noteModal.classList.remove("hidden");
       els.noteInput.focus();
-    });
+    };
+    slide.querySelector('[data-action="understood"]').addEventListener("click", markUnderstood);
+    slide.querySelector('[data-action="need_more"]').addEventListener("click", openNeedMore);
+    slide.querySelector('[data-action="fs-understood"]')?.addEventListener("click", markUnderstood);
+    slide.querySelector('[data-action="fs-need_more"]')?.addEventListener("click", openNeedMore);
     slide.querySelector('[data-nav="prev"]').addEventListener("click", () => scrollToReel(state.activeIndex - 1));
     slide.querySelector('[data-nav="next"]').addEventListener("click", () => scrollToReel(state.activeIndex + 1));
+    slide.querySelector('[data-nav="fs-prev"]')?.addEventListener("click", () => scrollToReel(state.activeIndex - 1));
+    slide.querySelector('[data-nav="fs-next"]')?.addEventListener("click", () => scrollToReel(state.activeIndex + 1));
   });
 
   if (state.observer) state.observer.disconnect();
@@ -560,6 +722,7 @@ async function openPaper(sourceId, pushHash = true) {
 }
 
 function showDirectory(pushHash = true) {
+  if (state.fullscreen) setFullscreen(false);
   pauseAllVideos();
   destroyYtPlayers();
   if (state.observer) state.observer.disconnect();
@@ -597,6 +760,12 @@ async function openGraphModal() {
 }
 
 els.backBtn.addEventListener("click", () => showDirectory(true));
+els.fullscreenBtn?.addEventListener("click", () => setFullscreen(!state.fullscreen));
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement && state.fullscreen) {
+    setFullscreen(false);
+  }
+});
 els.muteBtn.addEventListener("click", () => {
   state.muted = !state.muted;
   updateMuteButton();
@@ -639,8 +808,14 @@ window.addEventListener("keydown", (e) => {
   } else if (e.key === "u" || e.key === "U") {
     const r = state.activeReels[state.activeIndex];
     if (r) recordLocalFeedback(r, "understood");
+  } else if (e.key === "f" || e.key === "F") {
+    setFullscreen(!state.fullscreen);
   } else if (e.key === "Escape") {
-    showDirectory(true);
+    if (state.fullscreen) {
+      setFullscreen(false);
+    } else {
+      showDirectory(true);
+    }
   }
 });
 
