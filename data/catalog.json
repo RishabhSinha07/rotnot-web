@@ -1,10 +1,22 @@
 {
-  "generated_at": "2026-12-26T21:03:29.209857+00:00",
+  "generated_at": "2026-12-27T18:52:03.841098+00:00",
   "playlist": {
     "youtube_playlist_id": "PLDIwsiFZv4ro",
     "youtube_playlist_name": "Research Papers Decoded",
     "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLDIwsiFZv4ro"
   },
+  "domains": [
+    {
+      "id": "ai-llms",
+      "name": "AI & Large Language Models",
+      "description": "Core mechanics, architectures, systems optimizations, and research papers behind modern LLMs."
+    },
+    {
+      "id": "dsa-interviews",
+      "name": "DSA Interviews",
+      "description": "Dependency-sequenced DSA patterns covering problem, intuition, solution, and live code walkthroughs."
+    }
+  ],
   "graph": {
     "nodes": [
       {
@@ -22,6 +34,29 @@
         "tiers": {
           "L1": [
             "dot-product-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "two-sum",
+        "title": "Two Sum (LC #1)",
+        "one_liner": "Replace an O(n\u00b2) nested loop with a single O(n) pass by storing each visited number in a HashMap and looking up its exact complement (target - num).",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "hashing",
+          "hashmap",
+          "two-sum",
+          "coding-interview",
+          "phase1-week01"
+        ],
+        "tiers": {
+          "L1": [
+            "two-sum-L1-v1"
           ]
         },
         "status": "unseen",
@@ -252,6 +287,59 @@
     ]
   },
   "papers": [
+    {
+      "id": "dsa-phase1-week01",
+      "type": "article",
+      "title": "Hashing & Two Pointers",
+      "authors": [
+        "Rishabh Sinha"
+      ],
+      "year": 2026,
+      "url": "https://leetcode.com/problems/two-sum/",
+      "citation_short": "DSA Patterns \u00b7 Hashing & Two Pointers",
+      "abstract": "Core hashing and two-pointer interview patterns: HashMaps for O(1) complement lookup, prefix/suffix passes, and inward pointers on sorted arrays.",
+      "domain_ids": [
+        "dsa-interviews"
+      ],
+      "reels_with_prereqs": [
+        {
+          "reel_id": "two-sum-L1-v1",
+          "concept_id": "two-sum",
+          "concept_title": "Two Sum (LC #1)",
+          "one_liner": "Replace an O(n\u00b2) nested loop with a single O(n) pass by storing each visited number in a HashMap and looking up its exact complement (target - num).",
+          "tier": "L1",
+          "target_duration_sec": 90,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #1 \u00b7 Two Sum (Hashing Pattern)",
+              "url": "https://leetcode.com/problems/two-sum/"
+            }
+          ],
+          "youtube_id": "j321lDA5Ykw",
+          "youtube_url": "https://www.youtube.com/shorts/j321lDA5Ykw"
+        }
+      ],
+      "reels_paper_only": [
+        {
+          "reel_id": "two-sum-L1-v1",
+          "concept_id": "two-sum",
+          "concept_title": "Two Sum (LC #1)",
+          "one_liner": "Replace an O(n\u00b2) nested loop with a single O(n) pass by storing each visited number in a HashMap and looking up its exact complement (target - num).",
+          "tier": "L1",
+          "target_duration_sec": 90,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #1 \u00b7 Two Sum (Hashing Pattern)",
+              "url": "https://leetcode.com/problems/two-sum/"
+            }
+          ],
+          "youtube_id": "j321lDA5Ykw",
+          "youtube_url": "https://www.youtube.com/shorts/j321lDA5Ykw"
+        }
+      ]
+    },
     {
       "id": "arxiv-2612.34997",
       "type": "paper",

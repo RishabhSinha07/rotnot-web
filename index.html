@@ -14,7 +14,7 @@
             <span class="brand-mark">RN</span>
             <div>
               <h1 class="brand-title">RotNot</h1>
-              <p class="brand-sub">Replace doom-scrolling with research-paper reels</p>
+              <p class="brand-sub">Replace doom-scrolling with bite-sized learning reels</p>
             </div>
           </div>
           <div class="topbar-actions">
@@ -31,11 +31,12 @@
 
       <main class="directory-main">
         <section class="hero-strip">
-          <h2>Research Paper Library</h2>
-          <p>
-            Pick any paper below to launch its vertical reels ramp—from core intuition to
-            mechanics and paper math.
+          <h2 id="directory-title">Learning Library</h2>
+          <p id="directory-sub">
+            Pick any research paper or interview track below to launch its vertical reels ramp—from
+            intuition to mechanics and code.
           </p>
+          <div id="domain-tabs" class="domain-tabs hidden" role="tablist" aria-label="Content tracks"></div>
         </section>
 
         <div id="papers-grid" class="papers-grid"></div>
@@ -46,7 +47,7 @@
       <header class="player-topbar">
         <button id="back-btn" class="btn btn-ghost btn-sm" type="button">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          <span>Papers</span>
+          <span>Library</span>
         </button>
         <div class="player-paper-meta">
           <div id="player-paper-title" class="player-paper-title"></div>

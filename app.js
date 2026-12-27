@@ -24,6 +24,7 @@ const IS_TOUCH_DEVICE =
 const state = {
   catalog: null,
   mastery: loadMastery(),
+  activeDomainId: "all",
   activePaperId: null,
   activeReels: [],
   activeIndex: 0,
@@ -56,6 +57,9 @@ function loadYouTubeApi() {
 const els = {
   directoryView: document.getElementById("directory-view"),
   playerView: document.getElementById("player-view"),
+  domainTabs: document.getElementById("domain-tabs"),
+  directoryTitle: document.getElementById("directory-title"),
+  directorySub: document.getElementById("directory-sub"),
   papersGrid: document.getElementById("papers-grid"),
   globalStats: document.getElementById("global-stats"),
   playlistLinkBtn: document.getElementById("playlist-link-btn"),
@@ -142,9 +146,63 @@ async function ensureCatalog() {
 /* ---------- View 1: Research Paper Directory ---------- */
 async function renderDirectory() {
   const catalog = await ensureCatalog();
-  const papers = catalog.papers || [];
+  const allPapers = catalog.papers || [];
+  const domains = catalog.domains || [];
   const nodes = catalog.graph?.nodes || [];
   const playlist = catalog.playlist || {};
+
+  // Render dynamic domain tabs driven strictly by data/domains/*.json
+  if (els.domainTabs) {
+    const activeDomains = domains.filter((d) =>
+      allPapers.some((p) => (p.domain_ids || []).includes(d.id))
+    );
+    if (activeDomains.length > 1) {
+      els.domainTabs.classList.remove("hidden");
+      const tabs = [
+        { id: "all", name: "All Tracks", count: allPapers.length },
+        ...activeDomains.map((d) => ({
+          id: d.id,
+          name: d.name,
+          count: allPapers.filter((p) => (p.domain_ids || []).includes(d.id)).length,
+        })),
+      ];
+      els.domainTabs.innerHTML = tabs
+        .map(
+          (t) => `
+          <button class="domain-tab ${state.activeDomainId === t.id ? "active" : ""}" data-domain-id="${escapeHtml(t.id)}" type="button">
+            <span>${escapeHtml(t.name)}</span>
+            <span class="domain-tab-count">${t.count}</span>
+          </button>`
+        )
+        .join("");
+      els.domainTabs.querySelectorAll(".domain-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeDomainId = btn.getAttribute("data-domain-id") || "all";
+          renderDirectory();
+        });
+      });
+    } else {
+      els.domainTabs.classList.add("hidden");
+      state.activeDomainId = "all";
+    }
+  }
+
+  const activeDomain = domains.find((d) => d.id === state.activeDomainId);
+  if (els.directoryTitle && els.directorySub) {
+    if (activeDomain) {
+      els.directoryTitle.textContent = activeDomain.name;
+      els.directorySub.textContent = activeDomain.description;
+    } else {
+      els.directoryTitle.textContent = "Learning Library";
+      els.directorySub.textContent =
+        "Pick any research paper or interview track below to launch its vertical reels ramp—from intuition to mechanics and code.";
+    }
+  }
+
+  const papers =
+    state.activeDomainId === "all"
+      ? allPapers
+      : allPapers.filter((p) => (p.domain_ids || []).includes(state.activeDomainId));
 
   if (playlist.youtube_playlist_url) {
     els.playlistLinkBtn.href = playlist.youtube_playlist_url;
@@ -307,7 +365,7 @@ function updateMuteButton() {
 }
 
 function renderStepper() {
-  const header = `<div class="stepper-title">Paper Learning Arc</div>`;
+  const header = `<div class="stepper-title">Learning Arc</div>`;
   const rows = state.activeReels
     .map((r, idx) => {
       const st = conceptStatus(r.concept_id);
@@ -566,7 +624,7 @@ async function openPaper(sourceId, pushHash = true) {
             </div>
 
             <div class="credit-box">
-              <span class="credit-label">Paper Credit</span>
+              <span class="credit-label">Source Credit</span>
               ${creditsHtml}
               <a class="credit-link" href="${escapeHtml(r.youtube_url)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;">
                 <span>Open on YouTube</span>${ICONS.external}
