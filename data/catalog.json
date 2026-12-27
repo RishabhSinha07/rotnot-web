@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T18:52:03.841098+00:00",
+  "generated_at": "2026-12-27T19:49:59.495108+00:00",
   "playlist": {
     "youtube_playlist_id": "PLDIwsiFZv4ro",
     "youtube_playlist_name": "Research Papers Decoded",
@@ -19,6 +19,27 @@
   ],
   "graph": {
     "nodes": [
+      {
+        "id": "contains-duplicate",
+        "title": "Contains Duplicate (LC #217)",
+        "one_liner": "Track seen elements in a HashSet for O(1) membership checks instead of O(n\u00b2) pair comparisons or O(n log n) sorting.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "hashing",
+          "hashset",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "contains-duplicate-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
       {
         "id": "dot-product",
         "title": "Dot Product Similarity",
@@ -63,6 +84,69 @@
         "highest_tier": null
       },
       {
+        "id": "valid-palindrome",
+        "title": "Valid Palindrome (LC #125)",
+        "one_liner": "Walk left and right pointers inward, skipping non-alphanumeric characters and comparing lowercased letters in O(n) time and O(1) space.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "two-pointers",
+          "strings",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "valid-palindrome-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "longest-consecutive-sequence",
+        "title": "Longest Consecutive Sequence (LC #128)",
+        "one_liner": "Put all numbers in a HashSet and only start counting streaks from true sequence starts (where num - 1 is absent) for true O(n) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "hashing",
+          "hashset",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "longest-consecutive-sequence-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "valid-anagram",
+        "title": "Valid Anagram (LC #242)",
+        "one_liner": "Count character frequencies in a single O(n) pass to verify two strings contain the exact same letters without sorting.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "hashing",
+          "frequency-map",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "valid-anagram-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
         "id": "self-attention",
         "title": "Self-Attention",
         "one_liner": "Lets every token in a sequence weigh and pull context from every other token in parallel.",
@@ -77,6 +161,69 @@
         "tiers": {
           "L1": [
             "self-attention-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "product-of-array-except-self",
+        "title": "Product of Array Except Self (LC #238)",
+        "one_liner": "Multiply running prefix products left-to-right and suffix products right-to-left directly in the output array\u2014O(n) time, no division, O(1) extra space.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "prefix-suffix",
+          "arrays",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "product-of-array-except-self-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "three-sum",
+        "title": "3Sum (LC #15)",
+        "one_liner": "Sort the array, fix one anchor element, run inward two pointers on the remainder, and skip duplicates to find all unique zero-sum triplets in O(n\u00b2).",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "two-pointers",
+          "sorting",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "three-sum-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "group-anagrams",
+        "title": "Group Anagrams (LC #49)",
+        "one_liner": "Map every word to a 26-letter frequency tuple signature so anagrams collide into the exact same HashMap bucket in O(n \u00b7 k).",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "hashing",
+          "hashmap",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "group-anagrams-L1-v1"
           ]
         },
         "status": "unseen",
@@ -143,6 +290,27 @@
         "tiers": {
           "L3": [
             "resink-hybrid-attention-sinks-L3-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "top-k-frequent-elements",
+        "title": "Top K Frequent Elements (LC #347)",
+        "one_liner": "Count frequencies, then place numbers into buckets indexed by frequency so reading from the right yields the top k in O(n) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "hashing",
+          "bucket-sort",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "top-k-frequent-elements-L1-v1"
           ]
         },
         "status": "unseen",
@@ -235,6 +403,16 @@
     ],
     "edges": [
       {
+        "from": "contains-duplicate",
+        "to": "longest-consecutive-sequence",
+        "strength": "required"
+      },
+      {
+        "from": "contains-duplicate",
+        "to": "valid-anagram",
+        "strength": "recommended"
+      },
+      {
         "from": "dot-product",
         "to": "self-attention",
         "strength": "required"
@@ -248,6 +426,11 @@
         "from": "gpu-memory-hierarchy",
         "to": "online-softmax-tiling",
         "strength": "required"
+      },
+      {
+        "from": "group-anagrams",
+        "to": "top-k-frequent-elements",
+        "strength": "recommended"
       },
       {
         "from": "hidden-state-answer-direction",
@@ -283,6 +466,26 @@
         "from": "self-attention",
         "to": "resink-hybrid-attention-sinks",
         "strength": "required"
+      },
+      {
+        "from": "two-sum",
+        "to": "product-of-array-except-self",
+        "strength": "recommended"
+      },
+      {
+        "from": "two-sum",
+        "to": "three-sum",
+        "strength": "required"
+      },
+      {
+        "from": "valid-anagram",
+        "to": "group-anagrams",
+        "strength": "required"
+      },
+      {
+        "from": "valid-palindrome",
+        "to": "three-sum",
+        "strength": "recommended"
       }
     ]
   },
@@ -297,30 +500,28 @@
       "year": 2026,
       "url": "https://leetcode.com/problems/two-sum/",
       "citation_short": "DSA Patterns \u00b7 Hashing & Two Pointers",
-      "abstract": "Core hashing and two-pointer interview patterns: HashMaps for O(1) complement lookup, prefix/suffix passes, and inward pointers on sorted arrays.",
+      "abstract": "Core hashing and two-pointer interview patterns: HashSets for O(1) membership, frequency maps, bucket sort, prefix/suffix passes, and inward pointers on sorted arrays.",
       "domain_ids": [
         "dsa-interviews"
       ],
       "reels_with_prereqs": [
         {
-          "reel_id": "two-sum-L1-v1",
-          "concept_id": "two-sum",
-          "concept_title": "Two Sum (LC #1)",
-          "one_liner": "Replace an O(n\u00b2) nested loop with a single O(n) pass by storing each visited number in a HashMap and looking up its exact complement (target - num).",
+          "reel_id": "contains-duplicate-L1-v1",
+          "concept_id": "contains-duplicate",
+          "concept_title": "Contains Duplicate (LC #217)",
+          "one_liner": "Track seen elements in a HashSet for O(1) membership checks instead of O(n\u00b2) pair comparisons or O(n log n) sorting.",
           "tier": "L1",
-          "target_duration_sec": 90,
+          "target_duration_sec": 75,
           "credits": [
             {
               "source_id": "dsa-phase1-week01",
-              "display_text": "LeetCode #1 \u00b7 Two Sum (Hashing Pattern)",
-              "url": "https://leetcode.com/problems/two-sum/"
+              "display_text": "LeetCode #217 \u00b7 Contains Duplicate (HashSet Pattern)",
+              "url": "https://leetcode.com/problems/contains-duplicate/"
             }
           ],
-          "youtube_id": "j321lDA5Ykw",
-          "youtube_url": "https://www.youtube.com/shorts/j321lDA5Ykw"
-        }
-      ],
-      "reels_paper_only": [
+          "youtube_id": "IEfPhZ-EEyA",
+          "youtube_url": "https://www.youtube.com/shorts/IEfPhZ-EEyA"
+        },
         {
           "reel_id": "two-sum-L1-v1",
           "concept_id": "two-sum",
@@ -337,6 +538,280 @@
           ],
           "youtube_id": "j321lDA5Ykw",
           "youtube_url": "https://www.youtube.com/shorts/j321lDA5Ykw"
+        },
+        {
+          "reel_id": "valid-palindrome-L1-v1",
+          "concept_id": "valid-palindrome",
+          "concept_title": "Valid Palindrome (LC #125)",
+          "one_liner": "Walk left and right pointers inward, skipping non-alphanumeric characters and comparing lowercased letters in O(n) time and O(1) space.",
+          "tier": "L1",
+          "target_duration_sec": 75,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #125 \u00b7 Valid Palindrome (Inward Two Pointers Pattern)",
+              "url": "https://leetcode.com/problems/valid-palindrome/"
+            }
+          ],
+          "youtube_id": "XiXoJeRgawY",
+          "youtube_url": "https://www.youtube.com/shorts/XiXoJeRgawY"
+        },
+        {
+          "reel_id": "longest-consecutive-sequence-L1-v1",
+          "concept_id": "longest-consecutive-sequence",
+          "concept_title": "Longest Consecutive Sequence (LC #128)",
+          "one_liner": "Put all numbers in a HashSet and only start counting streaks from true sequence starts (where num - 1 is absent) for true O(n) time.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #128 \u00b7 Longest Consecutive Sequence (HashSet Start Pattern)",
+              "url": "https://leetcode.com/problems/longest-consecutive-sequence/"
+            }
+          ],
+          "youtube_id": "3_nCzo3pyoE",
+          "youtube_url": "https://www.youtube.com/shorts/3_nCzo3pyoE"
+        },
+        {
+          "reel_id": "valid-anagram-L1-v1",
+          "concept_id": "valid-anagram",
+          "concept_title": "Valid Anagram (LC #242)",
+          "one_liner": "Count character frequencies in a single O(n) pass to verify two strings contain the exact same letters without sorting.",
+          "tier": "L1",
+          "target_duration_sec": 78,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #242 \u00b7 Valid Anagram (Frequency Map Pattern)",
+              "url": "https://leetcode.com/problems/valid-anagram/"
+            }
+          ],
+          "youtube_id": "hLTjypo6q1U",
+          "youtube_url": "https://www.youtube.com/shorts/hLTjypo6q1U"
+        },
+        {
+          "reel_id": "product-of-array-except-self-L1-v1",
+          "concept_id": "product-of-array-except-self",
+          "concept_title": "Product of Array Except Self (LC #238)",
+          "one_liner": "Multiply running prefix products left-to-right and suffix products right-to-left directly in the output array\u2014O(n) time, no division, O(1) extra space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #238 \u00b7 Product of Array Except Self (Prefix/Suffix Pattern)",
+              "url": "https://leetcode.com/problems/product-of-array-except-self/"
+            }
+          ],
+          "youtube_id": "7G3aZTHPKKo",
+          "youtube_url": "https://www.youtube.com/shorts/7G3aZTHPKKo"
+        },
+        {
+          "reel_id": "three-sum-L1-v1",
+          "concept_id": "three-sum",
+          "concept_title": "3Sum (LC #15)",
+          "one_liner": "Sort the array, fix one anchor element, run inward two pointers on the remainder, and skip duplicates to find all unique zero-sum triplets in O(n\u00b2).",
+          "tier": "L1",
+          "target_duration_sec": 92,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #15 \u00b7 3Sum (Sort + Anchor + Two Pointers)",
+              "url": "https://leetcode.com/problems/3sum/"
+            }
+          ],
+          "youtube_id": "M9OevbrWJgM",
+          "youtube_url": "https://www.youtube.com/shorts/M9OevbrWJgM"
+        },
+        {
+          "reel_id": "group-anagrams-L1-v1",
+          "concept_id": "group-anagrams",
+          "concept_title": "Group Anagrams (LC #49)",
+          "one_liner": "Map every word to a 26-letter frequency tuple signature so anagrams collide into the exact same HashMap bucket in O(n \u00b7 k).",
+          "tier": "L1",
+          "target_duration_sec": 82,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #49 \u00b7 Group Anagrams (Canonical Key Pattern)",
+              "url": "https://leetcode.com/problems/group-anagrams/"
+            }
+          ],
+          "youtube_id": "1WfDd7G0f_0",
+          "youtube_url": "https://www.youtube.com/shorts/1WfDd7G0f_0"
+        },
+        {
+          "reel_id": "top-k-frequent-elements-L1-v1",
+          "concept_id": "top-k-frequent-elements",
+          "concept_title": "Top K Frequent Elements (LC #347)",
+          "one_liner": "Count frequencies, then place numbers into buckets indexed by frequency so reading from the right yields the top k in O(n) time.",
+          "tier": "L1",
+          "target_duration_sec": 84,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #347 \u00b7 Top K Frequent Elements (Bucket Sort Pattern)",
+              "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+            }
+          ],
+          "youtube_id": "8pdkWisMNbo",
+          "youtube_url": "https://www.youtube.com/shorts/8pdkWisMNbo"
+        }
+      ],
+      "reels_paper_only": [
+        {
+          "reel_id": "contains-duplicate-L1-v1",
+          "concept_id": "contains-duplicate",
+          "concept_title": "Contains Duplicate (LC #217)",
+          "one_liner": "Track seen elements in a HashSet for O(1) membership checks instead of O(n\u00b2) pair comparisons or O(n log n) sorting.",
+          "tier": "L1",
+          "target_duration_sec": 75,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #217 \u00b7 Contains Duplicate (HashSet Pattern)",
+              "url": "https://leetcode.com/problems/contains-duplicate/"
+            }
+          ],
+          "youtube_id": "IEfPhZ-EEyA",
+          "youtube_url": "https://www.youtube.com/shorts/IEfPhZ-EEyA"
+        },
+        {
+          "reel_id": "two-sum-L1-v1",
+          "concept_id": "two-sum",
+          "concept_title": "Two Sum (LC #1)",
+          "one_liner": "Replace an O(n\u00b2) nested loop with a single O(n) pass by storing each visited number in a HashMap and looking up its exact complement (target - num).",
+          "tier": "L1",
+          "target_duration_sec": 90,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #1 \u00b7 Two Sum (Hashing Pattern)",
+              "url": "https://leetcode.com/problems/two-sum/"
+            }
+          ],
+          "youtube_id": "j321lDA5Ykw",
+          "youtube_url": "https://www.youtube.com/shorts/j321lDA5Ykw"
+        },
+        {
+          "reel_id": "valid-palindrome-L1-v1",
+          "concept_id": "valid-palindrome",
+          "concept_title": "Valid Palindrome (LC #125)",
+          "one_liner": "Walk left and right pointers inward, skipping non-alphanumeric characters and comparing lowercased letters in O(n) time and O(1) space.",
+          "tier": "L1",
+          "target_duration_sec": 75,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #125 \u00b7 Valid Palindrome (Inward Two Pointers Pattern)",
+              "url": "https://leetcode.com/problems/valid-palindrome/"
+            }
+          ],
+          "youtube_id": "XiXoJeRgawY",
+          "youtube_url": "https://www.youtube.com/shorts/XiXoJeRgawY"
+        },
+        {
+          "reel_id": "longest-consecutive-sequence-L1-v1",
+          "concept_id": "longest-consecutive-sequence",
+          "concept_title": "Longest Consecutive Sequence (LC #128)",
+          "one_liner": "Put all numbers in a HashSet and only start counting streaks from true sequence starts (where num - 1 is absent) for true O(n) time.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #128 \u00b7 Longest Consecutive Sequence (HashSet Start Pattern)",
+              "url": "https://leetcode.com/problems/longest-consecutive-sequence/"
+            }
+          ],
+          "youtube_id": "3_nCzo3pyoE",
+          "youtube_url": "https://www.youtube.com/shorts/3_nCzo3pyoE"
+        },
+        {
+          "reel_id": "valid-anagram-L1-v1",
+          "concept_id": "valid-anagram",
+          "concept_title": "Valid Anagram (LC #242)",
+          "one_liner": "Count character frequencies in a single O(n) pass to verify two strings contain the exact same letters without sorting.",
+          "tier": "L1",
+          "target_duration_sec": 78,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #242 \u00b7 Valid Anagram (Frequency Map Pattern)",
+              "url": "https://leetcode.com/problems/valid-anagram/"
+            }
+          ],
+          "youtube_id": "hLTjypo6q1U",
+          "youtube_url": "https://www.youtube.com/shorts/hLTjypo6q1U"
+        },
+        {
+          "reel_id": "product-of-array-except-self-L1-v1",
+          "concept_id": "product-of-array-except-self",
+          "concept_title": "Product of Array Except Self (LC #238)",
+          "one_liner": "Multiply running prefix products left-to-right and suffix products right-to-left directly in the output array\u2014O(n) time, no division, O(1) extra space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #238 \u00b7 Product of Array Except Self (Prefix/Suffix Pattern)",
+              "url": "https://leetcode.com/problems/product-of-array-except-self/"
+            }
+          ],
+          "youtube_id": "7G3aZTHPKKo",
+          "youtube_url": "https://www.youtube.com/shorts/7G3aZTHPKKo"
+        },
+        {
+          "reel_id": "three-sum-L1-v1",
+          "concept_id": "three-sum",
+          "concept_title": "3Sum (LC #15)",
+          "one_liner": "Sort the array, fix one anchor element, run inward two pointers on the remainder, and skip duplicates to find all unique zero-sum triplets in O(n\u00b2).",
+          "tier": "L1",
+          "target_duration_sec": 92,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #15 \u00b7 3Sum (Sort + Anchor + Two Pointers)",
+              "url": "https://leetcode.com/problems/3sum/"
+            }
+          ],
+          "youtube_id": "M9OevbrWJgM",
+          "youtube_url": "https://www.youtube.com/shorts/M9OevbrWJgM"
+        },
+        {
+          "reel_id": "group-anagrams-L1-v1",
+          "concept_id": "group-anagrams",
+          "concept_title": "Group Anagrams (LC #49)",
+          "one_liner": "Map every word to a 26-letter frequency tuple signature so anagrams collide into the exact same HashMap bucket in O(n \u00b7 k).",
+          "tier": "L1",
+          "target_duration_sec": 82,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #49 \u00b7 Group Anagrams (Canonical Key Pattern)",
+              "url": "https://leetcode.com/problems/group-anagrams/"
+            }
+          ],
+          "youtube_id": "1WfDd7G0f_0",
+          "youtube_url": "https://www.youtube.com/shorts/1WfDd7G0f_0"
+        },
+        {
+          "reel_id": "top-k-frequent-elements-L1-v1",
+          "concept_id": "top-k-frequent-elements",
+          "concept_title": "Top K Frequent Elements (LC #347)",
+          "one_liner": "Count frequencies, then place numbers into buckets indexed by frequency so reading from the right yields the top k in O(n) time.",
+          "tier": "L1",
+          "target_duration_sec": 84,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #347 \u00b7 Top K Frequent Elements (Bucket Sort Pattern)",
+              "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+            }
+          ],
+          "youtube_id": "8pdkWisMNbo",
+          "youtube_url": "https://www.youtube.com/shorts/8pdkWisMNbo"
         }
       ]
     },
