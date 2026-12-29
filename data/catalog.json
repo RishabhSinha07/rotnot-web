@@ -1,9 +1,15 @@
 {
-  "generated_at": "2026-12-27T19:49:59.495108+00:00",
+  "generated_at": "2026-12-29T02:35:03.720524+00:00",
   "playlist": {
     "youtube_playlist_id": "PLDIwsiFZv4ro",
     "youtube_playlist_name": "Research Papers Decoded",
-    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLDIwsiFZv4ro"
+    "youtube_playlist_url": "https://www.youtube.com/playlist?list=PLDIwsiFZv4ro",
+    "watermark": {
+      "enabled": true,
+      "style": "footer",
+      "handle": "@_RishabhSinha",
+      "opacity": 0.72
+    }
   },
   "domains": [
     {
@@ -61,6 +67,114 @@
         "highest_tier": null
       },
       {
+        "id": "invert-binary-tree",
+        "title": "Invert Binary Tree (LC #226)",
+        "one_liner": "Swap each node's left and right children and recurse on both subtrees to mirror the entire binary tree in O(n) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "trees",
+          "dfs",
+          "recursion",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "invert-binary-tree-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "lidar-mpc-overtake",
+        "title": "How Self-Driving Cars Overtake (LiDAR + MPC)",
+        "one_liner": "How roof-mounted LiDAR rays detect a slow obstacle in 3D while Model Predictive Control optimizes a smooth, collision-free lane change.",
+        "domain_ids": [
+          "robotics-3d"
+        ],
+        "tags": [
+          "autonomous-vehicles",
+          "lidar",
+          "mpc",
+          "robotics",
+          "3d-simulation"
+        ],
+        "tiers": {
+          "L1": [
+            "lidar-mpc-overtake-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "reverse-linked-list",
+        "title": "Reverse Linked List (LC #206)",
+        "one_liner": "Walk three pointers (prev, curr, nxt) down the list, flipping each next arrow backward in place in O(n) time and O(1) space.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "linked-list",
+          "two-pointers",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "reverse-linked-list-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "spotlight-effect",
+        "title": "The Spotlight Effect",
+        "one_liner": "Why our brains overestimate how much strangers notice our mistakes by more than 2x (50% predicted vs 23% actual in Gilovich et al., 2000).",
+        "domain_ids": [
+          "psychology"
+        ],
+        "tags": [
+          "psychology",
+          "cognitive-bias",
+          "storytelling",
+          "social-science"
+        ],
+        "tiers": {
+          "L1": [
+            "spotlight-effect-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "token-bucket-rate-limiter",
+        "title": "Token Bucket Rate Limiter",
+        "one_liner": "How APIs like Stripe and AWS absorb traffic bursts while blocking floods in O(1) time and O(1) memory per user using a refilling token bucket.",
+        "domain_ids": [
+          "system-design"
+        ],
+        "tags": [
+          "system-design",
+          "rate-limiter",
+          "backend",
+          "distributed-systems",
+          "architecture"
+        ],
+        "tiers": {
+          "L1": [
+            "token-bucket-rate-limiter-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
         "id": "two-sum",
         "title": "Two Sum (LC #1)",
         "one_liner": "Replace an O(n\u00b2) nested loop with a single O(n) pass by storing each visited number in a HashMap and looking up its exact complement (target - num).",
@@ -99,6 +213,27 @@
         "tiers": {
           "L1": [
             "valid-palindrome-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "valid-parentheses",
+        "title": "Valid Parentheses (LC #20)",
+        "one_liner": "Push opening brackets onto a LIFO stack and verify every closing bracket matches the most recently opened bracket in O(n) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "stack",
+          "strings",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "valid-parentheses-L1-v1"
           ]
         },
         "status": "unseen",
@@ -167,6 +302,91 @@
         "highest_tier": null
       },
       {
+        "id": "lowest-common-ancestor-of-a-bst",
+        "title": "Lowest Common Ancestor of a BST (LC #235)",
+        "one_liner": "Exploit BST ordering iteratively: walk left if both targets are smaller, right if both are larger, and stop at the first split node in O(h) time and O(1) space.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "trees",
+          "bst",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "lowest-common-ancestor-of-a-bst-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "maximum-depth-of-binary-tree",
+        "title": "Maximum Depth of Binary Tree (LC #104)",
+        "one_liner": "Return 0 at null leaves and 1 + max(left, right) upward to compute the height of any binary tree in O(n) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "trees",
+          "dfs",
+          "recursion",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "maximum-depth-of-binary-tree-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "linked-list-cycle",
+        "title": "Linked List Cycle (LC #141)",
+        "one_liner": "Advance slow by one step and fast by two steps (Floyd's tortoise and hare); if a cycle exists they must collide in O(n) time and O(1) space.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "linked-list",
+          "fast-slow-pointers",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "linked-list-cycle-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "merge-two-sorted-lists",
+        "title": "Merge Two Sorted Lists (LC #21)",
+        "one_liner": "Use a dummy head node and repeatedly attach the smaller front node from list1 or list2, then splice the remaining tail in O(n + m) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "linked-list",
+          "dummy-head",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "merge-two-sorted-lists-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
         "id": "product-of-array-except-self",
         "title": "Product of Array Except Self (LC #238)",
         "one_liner": "Multiply running prefix products left-to-right and suffix products right-to-left directly in the output array\u2014O(n) time, no division, O(1) extra space.",
@@ -188,6 +408,27 @@
         "highest_tier": null
       },
       {
+        "id": "two-sum-ii",
+        "title": "Two Sum II \u2014 Sorted Array (LC #167)",
+        "one_liner": "Use inward left and right pointers on a sorted array to steer the pair sum toward target in O(n) time and O(1) extra space.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "two-pointers",
+          "sorted-array",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "two-sum-ii-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
         "id": "three-sum",
         "title": "3Sum (LC #15)",
         "one_liner": "Sort the array, fix one anchor element, run inward two pointers on the remainder, and skip duplicates to find all unique zero-sum triplets in O(n\u00b2).",
@@ -203,6 +444,27 @@
         "tiers": {
           "L1": [
             "three-sum-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "daily-temperatures",
+        "title": "Daily Temperatures (LC #739)",
+        "one_liner": "Keep a monotonic decreasing stack of unresolved day indices; whenever a warmer temperature arrives, pop colder days and record index gaps in O(n).",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "monotonic-stack",
+          "stack",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "daily-temperatures-L1-v1"
           ]
         },
         "status": "unseen",
@@ -296,6 +558,178 @@
         "highest_tier": null
       },
       {
+        "id": "validate-binary-search-tree",
+        "title": "Validate Binary Search Tree (LC #98)",
+        "one_liner": "Pass strict (lo, hi) bounds downward through DFS so every descendant satisfies ancestor constraints, not just immediate parent checks, in O(n) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "trees",
+          "bst",
+          "dfs",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "validate-binary-search-tree-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "balanced-binary-tree",
+        "title": "Balanced Binary Tree (LC #110)",
+        "one_liner": "Return height bottom-up or short-circuit with a -1 sentinel the instant any node's left and right heights differ by more than 1 in O(n) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "trees",
+          "dfs",
+          "recursion",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "balanced-binary-tree-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "binary-tree-level-order-traversal",
+        "title": "Binary Tree Level Order Traversal (LC #102)",
+        "one_liner": "Run BFS with a deque and snapshot len(q) at the start of every outer loop iteration to collect each tree level cleanly in O(n) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "trees",
+          "bfs",
+          "queue",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "binary-tree-level-order-traversal-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "diameter-of-binary-tree",
+        "title": "Diameter of Binary Tree (LC #543)",
+        "one_liner": "Return subtree height upward while updating a nonlocal best diameter with left_h + right_h at every node in one O(n) DFS pass.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "trees",
+          "dfs",
+          "recursion",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "diameter-of-binary-tree-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "lru-cache",
+        "title": "LRU Cache (LC #146)",
+        "one_liner": "Combine a hash map (key -> node) with a doubly linked list with sentinel head/tail to achieve O(1) get, O(1) put, and O(1) eviction.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "linked-list",
+          "hashmap",
+          "design",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "lru-cache-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "binary-search",
+        "title": "Binary Search (LC #704)",
+        "one_liner": "Maintain a strict closed interval [lo, hi] and halve the search space every step to locate target in O(log n) time with zero off-by-one bugs.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "binary-search",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "binary-search-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "container-with-most-water",
+        "title": "Container With Most Water (LC #11)",
+        "one_liner": "Start pointers at both ends and greedily advance the shorter wall inward since moving the taller wall can never increase trapped area.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "two-pointers",
+          "greedy",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "container-with-most-water-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "largest-rectangle-in-histogram",
+        "title": "Largest Rectangle in Histogram (LC #84)",
+        "one_liner": "Use a monotonic increasing stack of (start_index, height) pairs to compute the widest rectangle each bar can anchor in a single O(n) pass.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "monotonic-stack",
+          "hard",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "largest-rectangle-in-histogram-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
         "id": "top-k-frequent-elements",
         "title": "Top K Frequent Elements (LC #347)",
         "one_liner": "Count frequencies, then place numbers into buckets indexed by frequency so reading from the right yields the top k in O(n) time.",
@@ -359,6 +793,90 @@
         "highest_tier": null
       },
       {
+        "id": "find-minimum-in-rotated-sorted-array",
+        "title": "Find Minimum in Rotated Sorted Array (LC #153)",
+        "one_liner": "Compare nums[mid] against nums[hi] to discard the sorted half that cannot hold the rotation pivot in O(log n) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "binary-search",
+          "rotated-array",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "find-minimum-in-rotated-sorted-array-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "koko-eating-bananas",
+        "title": "Koko Eating Bananas (LC #875)",
+        "one_liner": "Binary search over the monotonic answer space [1, max(piles)] to find the minimum eating speed k that finishes within h hours in O(n log M).",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "binary-search",
+          "binary-search-on-answer",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "koko-eating-bananas-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "search-a-2d-matrix",
+        "title": "Search a 2D Matrix (LC #74)",
+        "one_liner": "Treat a globally sorted m\u00d7n matrix as a single virtual 1D sorted array using divmod(mid, cols) to search in O(log(m\u00b7n)) time.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "binary-search",
+          "matrix",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "search-a-2d-matrix-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "best-time-to-buy-and-sell-stock",
+        "title": "Best Time to Buy & Sell Stock (LC #121)",
+        "one_liner": "Slide a single pass tracking the lowest buy price seen so far and updating the best profit at every day in O(n) time and O(1) space.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "sliding-window",
+          "greedy",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "best-time-to-buy-and-sell-stock-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
         "id": "flash-attention",
         "title": "FlashAttention: IO-Aware Exact Attention",
         "one_liner": "Fuses tiled forward attention with on-chip backward recomputation to cut HBM accesses up to 9x, achieving linear memory and 3x faster GPT-2 training.",
@@ -399,9 +917,121 @@
         },
         "status": "unseen",
         "highest_tier": null
+      },
+      {
+        "id": "search-in-rotated-sorted-array",
+        "title": "Search in Rotated Sorted Array (LC #33)",
+        "one_liner": "At every midpoint, one half is guaranteed sorted; check whether target lies inside that sorted half to cut the search space cleanly in O(log n).",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "binary-search",
+          "rotated-array",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "search-in-rotated-sorted-array-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "longest-substring-without-repeating-characters",
+        "title": "Longest Substring Without Repeating Chars (LC #3)",
+        "one_liner": "Expand the right edge and shrink the left edge whenever a duplicate enters the window set to find the longest unique substring in O(n).",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "sliding-window",
+          "hashset",
+          "strings",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "longest-substring-without-repeating-characters-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "longest-repeating-character-replacement",
+        "title": "Longest Repeating Character Replacement (LC #424)",
+        "one_liner": "Maintain a window frequency counter and shrink from the left whenever window length minus max frequency exceeds k replacements.",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "sliding-window",
+          "hashmap",
+          "strings",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "longest-repeating-character-replacement-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
+      },
+      {
+        "id": "minimum-window-substring",
+        "title": "Minimum Window Substring (LC #76)",
+        "one_liner": "Expand right until every required character count is satisfied, then greedily contract left to capture the shortest valid substring in O(n).",
+        "domain_ids": [
+          "dsa-interviews"
+        ],
+        "tags": [
+          "leetcode",
+          "sliding-window",
+          "hashmap",
+          "hard",
+          "coding-interview"
+        ],
+        "tiers": {
+          "L1": [
+            "minimum-window-substring-L1-v1"
+          ]
+        },
+        "status": "unseen",
+        "highest_tier": null
       }
     ],
     "edges": [
+      {
+        "from": "best-time-to-buy-and-sell-stock",
+        "to": "longest-substring-without-repeating-characters",
+        "strength": "recommended"
+      },
+      {
+        "from": "binary-search",
+        "to": "find-minimum-in-rotated-sorted-array",
+        "strength": "required"
+      },
+      {
+        "from": "binary-search",
+        "to": "koko-eating-bananas",
+        "strength": "required"
+      },
+      {
+        "from": "binary-search",
+        "to": "search-a-2d-matrix",
+        "strength": "required"
+      },
+      {
+        "from": "container-with-most-water",
+        "to": "best-time-to-buy-and-sell-stock",
+        "strength": "recommended"
+      },
       {
         "from": "contains-duplicate",
         "to": "longest-consecutive-sequence",
@@ -413,8 +1043,18 @@
         "strength": "recommended"
       },
       {
+        "from": "daily-temperatures",
+        "to": "largest-rectangle-in-histogram",
+        "strength": "required"
+      },
+      {
         "from": "dot-product",
         "to": "self-attention",
+        "strength": "required"
+      },
+      {
+        "from": "find-minimum-in-rotated-sorted-array",
+        "to": "search-in-rotated-sorted-array",
         "strength": "required"
       },
       {
@@ -438,6 +1078,51 @@
         "strength": "required"
       },
       {
+        "from": "invert-binary-tree",
+        "to": "lowest-common-ancestor-of-a-bst",
+        "strength": "recommended"
+      },
+      {
+        "from": "invert-binary-tree",
+        "to": "maximum-depth-of-binary-tree",
+        "strength": "recommended"
+      },
+      {
+        "from": "longest-repeating-character-replacement",
+        "to": "minimum-window-substring",
+        "strength": "required"
+      },
+      {
+        "from": "longest-substring-without-repeating-characters",
+        "to": "longest-repeating-character-replacement",
+        "strength": "required"
+      },
+      {
+        "from": "lowest-common-ancestor-of-a-bst",
+        "to": "validate-binary-search-tree",
+        "strength": "recommended"
+      },
+      {
+        "from": "maximum-depth-of-binary-tree",
+        "to": "balanced-binary-tree",
+        "strength": "required"
+      },
+      {
+        "from": "maximum-depth-of-binary-tree",
+        "to": "binary-tree-level-order-traversal",
+        "strength": "recommended"
+      },
+      {
+        "from": "maximum-depth-of-binary-tree",
+        "to": "diameter-of-binary-tree",
+        "strength": "required"
+      },
+      {
+        "from": "merge-two-sorted-lists",
+        "to": "lru-cache",
+        "strength": "recommended"
+      },
+      {
         "from": "online-softmax-tiling",
         "to": "flash-attention",
         "strength": "required"
@@ -451,6 +1136,16 @@
         "from": "qk-vs-ov-circuits",
         "to": "ovhead-reranking",
         "strength": "required"
+      },
+      {
+        "from": "reverse-linked-list",
+        "to": "linked-list-cycle",
+        "strength": "recommended"
+      },
+      {
+        "from": "reverse-linked-list",
+        "to": "merge-two-sorted-lists",
+        "strength": "recommended"
       },
       {
         "from": "self-attention",
@@ -468,6 +1163,21 @@
         "strength": "required"
       },
       {
+        "from": "two-sum-ii",
+        "to": "binary-search",
+        "strength": "recommended"
+      },
+      {
+        "from": "two-sum-ii",
+        "to": "container-with-most-water",
+        "strength": "recommended"
+      },
+      {
+        "from": "two-sum",
+        "to": "lru-cache",
+        "strength": "required"
+      },
+      {
         "from": "two-sum",
         "to": "product-of-array-except-self",
         "strength": "recommended"
@@ -475,6 +1185,11 @@
       {
         "from": "two-sum",
         "to": "three-sum",
+        "strength": "required"
+      },
+      {
+        "from": "two-sum",
+        "to": "two-sum-ii",
         "strength": "required"
       },
       {
@@ -486,10 +1201,357 @@
         "from": "valid-palindrome",
         "to": "three-sum",
         "strength": "recommended"
+      },
+      {
+        "from": "valid-parentheses",
+        "to": "daily-temperatures",
+        "strength": "required"
       }
     ]
   },
   "papers": [
+    {
+      "id": "dsa-phase1-week02",
+      "type": "article",
+      "title": "Sliding Window & Monotonic Stack",
+      "authors": [
+        "Rishabh Sinha"
+      ],
+      "year": 2026,
+      "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+      "citation_short": "DSA Patterns \u00b7 Sliding Window & Monotonic Stack",
+      "abstract": "Variable-size sliding windows and monotonic stacks: growing and shrinking index structures to maintain invariants in O(n) amortized time.",
+      "domain_ids": [
+        "dsa-interviews"
+      ],
+      "reels_with_prereqs": [
+        {
+          "reel_id": "two-sum-L1-v1",
+          "concept_id": "two-sum",
+          "concept_title": "Two Sum (LC #1)",
+          "one_liner": "Replace an O(n\u00b2) nested loop with a single O(n) pass by storing each visited number in a HashMap and looking up its exact complement (target - num).",
+          "tier": "L1",
+          "target_duration_sec": 90,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #1 \u00b7 Two Sum (Hashing Pattern)",
+              "url": "https://leetcode.com/problems/two-sum/"
+            }
+          ],
+          "youtube_id": "j321lDA5Ykw",
+          "youtube_url": "https://www.youtube.com/shorts/j321lDA5Ykw"
+        },
+        {
+          "reel_id": "valid-parentheses-L1-v1",
+          "concept_id": "valid-parentheses",
+          "concept_title": "Valid Parentheses (LC #20)",
+          "one_liner": "Push opening brackets onto a LIFO stack and verify every closing bracket matches the most recently opened bracket in O(n) time.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #20 \u00b7 Valid Parentheses (LIFO Stack)",
+              "url": "https://leetcode.com/problems/valid-parentheses/"
+            }
+          ],
+          "youtube_id": "27umV8nw9mg",
+          "youtube_url": "https://www.youtube.com/shorts/27umV8nw9mg"
+        },
+        {
+          "reel_id": "two-sum-ii-L1-v1",
+          "concept_id": "two-sum-ii",
+          "concept_title": "Two Sum II \u2014 Sorted Array (LC #167)",
+          "one_liner": "Use inward left and right pointers on a sorted array to steer the pair sum toward target in O(n) time and O(1) extra space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #167 \u00b7 Two Sum II (Inward Two Pointers)",
+              "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+            }
+          ],
+          "youtube_id": "8W19leq3iLg",
+          "youtube_url": "https://www.youtube.com/shorts/8W19leq3iLg"
+        },
+        {
+          "reel_id": "daily-temperatures-L1-v1",
+          "concept_id": "daily-temperatures",
+          "concept_title": "Daily Temperatures (LC #739)",
+          "one_liner": "Keep a monotonic decreasing stack of unresolved day indices; whenever a warmer temperature arrives, pop colder days and record index gaps in O(n).",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #739 \u00b7 Daily Temperatures (Monotonic Stack)",
+              "url": "https://leetcode.com/problems/daily-temperatures/"
+            }
+          ],
+          "youtube_id": "bqmhx04QezM",
+          "youtube_url": "https://www.youtube.com/shorts/bqmhx04QezM"
+        },
+        {
+          "reel_id": "container-with-most-water-L1-v1",
+          "concept_id": "container-with-most-water",
+          "concept_title": "Container With Most Water (LC #11)",
+          "one_liner": "Start pointers at both ends and greedily advance the shorter wall inward since moving the taller wall can never increase trapped area.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #11 \u00b7 Container With Most Water (Greedy Two Pointers)",
+              "url": "https://leetcode.com/problems/container-with-most-water/"
+            }
+          ],
+          "youtube_id": "Y6s23YBCrgI",
+          "youtube_url": "https://www.youtube.com/shorts/Y6s23YBCrgI"
+        },
+        {
+          "reel_id": "largest-rectangle-in-histogram-L1-v1",
+          "concept_id": "largest-rectangle-in-histogram",
+          "concept_title": "Largest Rectangle in Histogram (LC #84)",
+          "one_liner": "Use a monotonic increasing stack of (start_index, height) pairs to compute the widest rectangle each bar can anchor in a single O(n) pass.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #84 \u00b7 Largest Rectangle in Histogram (Monotonic Stack)",
+              "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+            }
+          ],
+          "youtube_id": "u-yvnmZBPQ4",
+          "youtube_url": "https://www.youtube.com/shorts/u-yvnmZBPQ4"
+        },
+        {
+          "reel_id": "best-time-to-buy-and-sell-stock-L1-v1",
+          "concept_id": "best-time-to-buy-and-sell-stock",
+          "concept_title": "Best Time to Buy & Sell Stock (LC #121)",
+          "one_liner": "Slide a single pass tracking the lowest buy price seen so far and updating the best profit at every day in O(n) time and O(1) space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #121 \u00b7 Best Time to Buy & Sell Stock (Sliding Min)",
+              "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+            }
+          ],
+          "youtube_id": "YqBkfRA9CnI",
+          "youtube_url": "https://www.youtube.com/shorts/YqBkfRA9CnI"
+        },
+        {
+          "reel_id": "longest-substring-without-repeating-characters-L1-v1",
+          "concept_id": "longest-substring-without-repeating-characters",
+          "concept_title": "Longest Substring Without Repeating Chars (LC #3)",
+          "one_liner": "Expand the right edge and shrink the left edge whenever a duplicate enters the window set to find the longest unique substring in O(n).",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #3 \u00b7 Longest Substring Without Repeating Chars",
+              "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+            }
+          ],
+          "youtube_id": "1Lx3Ws_V2dE",
+          "youtube_url": "https://www.youtube.com/shorts/1Lx3Ws_V2dE"
+        },
+        {
+          "reel_id": "longest-repeating-character-replacement-L1-v1",
+          "concept_id": "longest-repeating-character-replacement",
+          "concept_title": "Longest Repeating Character Replacement (LC #424)",
+          "one_liner": "Maintain a window frequency counter and shrink from the left whenever window length minus max frequency exceeds k replacements.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #424 \u00b7 Longest Repeating Character Replacement",
+              "url": "https://leetcode.com/problems/longest-repeating-character-replacement/"
+            }
+          ],
+          "youtube_id": "M3D6TqtZrk0",
+          "youtube_url": "https://www.youtube.com/shorts/M3D6TqtZrk0"
+        },
+        {
+          "reel_id": "minimum-window-substring-L1-v1",
+          "concept_id": "minimum-window-substring",
+          "concept_title": "Minimum Window Substring (LC #76)",
+          "one_liner": "Expand right until every required character count is satisfied, then greedily contract left to capture the shortest valid substring in O(n).",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #76 \u00b7 Minimum Window Substring (Canonical Hard Window)",
+              "url": "https://leetcode.com/problems/minimum-window-substring/"
+            }
+          ],
+          "youtube_id": "oBEms5nH5ag",
+          "youtube_url": "https://www.youtube.com/shorts/oBEms5nH5ag"
+        }
+      ],
+      "reels_paper_only": [
+        {
+          "reel_id": "valid-parentheses-L1-v1",
+          "concept_id": "valid-parentheses",
+          "concept_title": "Valid Parentheses (LC #20)",
+          "one_liner": "Push opening brackets onto a LIFO stack and verify every closing bracket matches the most recently opened bracket in O(n) time.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #20 \u00b7 Valid Parentheses (LIFO Stack)",
+              "url": "https://leetcode.com/problems/valid-parentheses/"
+            }
+          ],
+          "youtube_id": "27umV8nw9mg",
+          "youtube_url": "https://www.youtube.com/shorts/27umV8nw9mg"
+        },
+        {
+          "reel_id": "two-sum-ii-L1-v1",
+          "concept_id": "two-sum-ii",
+          "concept_title": "Two Sum II \u2014 Sorted Array (LC #167)",
+          "one_liner": "Use inward left and right pointers on a sorted array to steer the pair sum toward target in O(n) time and O(1) extra space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #167 \u00b7 Two Sum II (Inward Two Pointers)",
+              "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+            }
+          ],
+          "youtube_id": "8W19leq3iLg",
+          "youtube_url": "https://www.youtube.com/shorts/8W19leq3iLg"
+        },
+        {
+          "reel_id": "daily-temperatures-L1-v1",
+          "concept_id": "daily-temperatures",
+          "concept_title": "Daily Temperatures (LC #739)",
+          "one_liner": "Keep a monotonic decreasing stack of unresolved day indices; whenever a warmer temperature arrives, pop colder days and record index gaps in O(n).",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #739 \u00b7 Daily Temperatures (Monotonic Stack)",
+              "url": "https://leetcode.com/problems/daily-temperatures/"
+            }
+          ],
+          "youtube_id": "bqmhx04QezM",
+          "youtube_url": "https://www.youtube.com/shorts/bqmhx04QezM"
+        },
+        {
+          "reel_id": "container-with-most-water-L1-v1",
+          "concept_id": "container-with-most-water",
+          "concept_title": "Container With Most Water (LC #11)",
+          "one_liner": "Start pointers at both ends and greedily advance the shorter wall inward since moving the taller wall can never increase trapped area.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #11 \u00b7 Container With Most Water (Greedy Two Pointers)",
+              "url": "https://leetcode.com/problems/container-with-most-water/"
+            }
+          ],
+          "youtube_id": "Y6s23YBCrgI",
+          "youtube_url": "https://www.youtube.com/shorts/Y6s23YBCrgI"
+        },
+        {
+          "reel_id": "largest-rectangle-in-histogram-L1-v1",
+          "concept_id": "largest-rectangle-in-histogram",
+          "concept_title": "Largest Rectangle in Histogram (LC #84)",
+          "one_liner": "Use a monotonic increasing stack of (start_index, height) pairs to compute the widest rectangle each bar can anchor in a single O(n) pass.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #84 \u00b7 Largest Rectangle in Histogram (Monotonic Stack)",
+              "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+            }
+          ],
+          "youtube_id": "u-yvnmZBPQ4",
+          "youtube_url": "https://www.youtube.com/shorts/u-yvnmZBPQ4"
+        },
+        {
+          "reel_id": "best-time-to-buy-and-sell-stock-L1-v1",
+          "concept_id": "best-time-to-buy-and-sell-stock",
+          "concept_title": "Best Time to Buy & Sell Stock (LC #121)",
+          "one_liner": "Slide a single pass tracking the lowest buy price seen so far and updating the best profit at every day in O(n) time and O(1) space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #121 \u00b7 Best Time to Buy & Sell Stock (Sliding Min)",
+              "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+            }
+          ],
+          "youtube_id": "YqBkfRA9CnI",
+          "youtube_url": "https://www.youtube.com/shorts/YqBkfRA9CnI"
+        },
+        {
+          "reel_id": "longest-substring-without-repeating-characters-L1-v1",
+          "concept_id": "longest-substring-without-repeating-characters",
+          "concept_title": "Longest Substring Without Repeating Chars (LC #3)",
+          "one_liner": "Expand the right edge and shrink the left edge whenever a duplicate enters the window set to find the longest unique substring in O(n).",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #3 \u00b7 Longest Substring Without Repeating Chars",
+              "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+            }
+          ],
+          "youtube_id": "1Lx3Ws_V2dE",
+          "youtube_url": "https://www.youtube.com/shorts/1Lx3Ws_V2dE"
+        },
+        {
+          "reel_id": "longest-repeating-character-replacement-L1-v1",
+          "concept_id": "longest-repeating-character-replacement",
+          "concept_title": "Longest Repeating Character Replacement (LC #424)",
+          "one_liner": "Maintain a window frequency counter and shrink from the left whenever window length minus max frequency exceeds k replacements.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #424 \u00b7 Longest Repeating Character Replacement",
+              "url": "https://leetcode.com/problems/longest-repeating-character-replacement/"
+            }
+          ],
+          "youtube_id": "M3D6TqtZrk0",
+          "youtube_url": "https://www.youtube.com/shorts/M3D6TqtZrk0"
+        },
+        {
+          "reel_id": "minimum-window-substring-L1-v1",
+          "concept_id": "minimum-window-substring",
+          "concept_title": "Minimum Window Substring (LC #76)",
+          "one_liner": "Expand right until every required character count is satisfied, then greedily contract left to capture the shortest valid substring in O(n).",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #76 \u00b7 Minimum Window Substring (Canonical Hard Window)",
+              "url": "https://leetcode.com/problems/minimum-window-substring/"
+            }
+          ],
+          "youtube_id": "oBEms5nH5ag",
+          "youtube_url": "https://www.youtube.com/shorts/oBEms5nH5ag"
+        }
+      ]
+    },
     {
       "id": "dsa-phase1-week01",
       "type": "article",
