@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T02:35:03.720524+00:00",
+  "generated_at": "2026-12-30T02:57:42.154012+00:00",
   "playlist": {
     "youtube_playlist_id": "PLDIwsiFZv4ro",
     "youtube_playlist_name": "Research Papers Decoded",
@@ -1210,6 +1210,365 @@
     ]
   },
   "papers": [
+    {
+      "id": "dsa-phase1-week03",
+      "type": "article",
+      "title": "Binary Search & Linked Lists",
+      "authors": [
+        "Rishabh Sinha"
+      ],
+      "year": 2026,
+      "url": "https://leetcode.com/problems/binary-search/",
+      "citation_short": "DSA Patterns \u00b7 Binary Search & Linked Lists",
+      "abstract": "Bug-free binary search invariants (arrays, 2D matrices, answer-space predicates, rotated arrays) paired with pointer-rewiring linked list patterns and LRU Cache.",
+      "domain_ids": [
+        "dsa-interviews"
+      ],
+      "reels_with_prereqs": [
+        {
+          "reel_id": "reverse-linked-list-L1-v1",
+          "concept_id": "reverse-linked-list",
+          "concept_title": "Reverse Linked List (LC #206)",
+          "one_liner": "Walk three pointers (prev, curr, nxt) down the list, flipping each next arrow backward in place in O(n) time and O(1) space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #206 \u00b7 Reverse Linked List (3-Pointer Rewire)",
+              "url": "https://leetcode.com/problems/reverse-linked-list/"
+            }
+          ],
+          "youtube_id": "EkpqlmuaaE0",
+          "youtube_url": "https://www.youtube.com/shorts/EkpqlmuaaE0"
+        },
+        {
+          "reel_id": "two-sum-L1-v1",
+          "concept_id": "two-sum",
+          "concept_title": "Two Sum (LC #1)",
+          "one_liner": "Replace an O(n\u00b2) nested loop with a single O(n) pass by storing each visited number in a HashMap and looking up its exact complement (target - num).",
+          "tier": "L1",
+          "target_duration_sec": 90,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week01",
+              "display_text": "LeetCode #1 \u00b7 Two Sum (Hashing Pattern)",
+              "url": "https://leetcode.com/problems/two-sum/"
+            }
+          ],
+          "youtube_id": "j321lDA5Ykw",
+          "youtube_url": "https://www.youtube.com/shorts/j321lDA5Ykw"
+        },
+        {
+          "reel_id": "linked-list-cycle-L1-v1",
+          "concept_id": "linked-list-cycle",
+          "concept_title": "Linked List Cycle (LC #141)",
+          "one_liner": "Advance slow by one step and fast by two steps (Floyd's tortoise and hare); if a cycle exists they must collide in O(n) time and O(1) space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #141 \u00b7 Linked List Cycle (Floyd's Tortoise & Hare)",
+              "url": "https://leetcode.com/problems/linked-list-cycle/"
+            }
+          ],
+          "youtube_id": "1IEqLwptZBQ",
+          "youtube_url": "https://www.youtube.com/shorts/1IEqLwptZBQ"
+        },
+        {
+          "reel_id": "merge-two-sorted-lists-L1-v1",
+          "concept_id": "merge-two-sorted-lists",
+          "concept_title": "Merge Two Sorted Lists (LC #21)",
+          "one_liner": "Use a dummy head node and repeatedly attach the smaller front node from list1 or list2, then splice the remaining tail in O(n + m) time.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #21 \u00b7 Merge Two Sorted Lists (Dummy Head Pattern)",
+              "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+            }
+          ],
+          "youtube_id": "ayzpQWrcB-E",
+          "youtube_url": "https://www.youtube.com/shorts/ayzpQWrcB-E"
+        },
+        {
+          "reel_id": "two-sum-ii-L1-v1",
+          "concept_id": "two-sum-ii",
+          "concept_title": "Two Sum II \u2014 Sorted Array (LC #167)",
+          "one_liner": "Use inward left and right pointers on a sorted array to steer the pair sum toward target in O(n) time and O(1) extra space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week02",
+              "display_text": "LeetCode #167 \u00b7 Two Sum II (Inward Two Pointers)",
+              "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+            }
+          ],
+          "youtube_id": "8W19leq3iLg",
+          "youtube_url": "https://www.youtube.com/shorts/8W19leq3iLg"
+        },
+        {
+          "reel_id": "lru-cache-L1-v1",
+          "concept_id": "lru-cache",
+          "concept_title": "LRU Cache (LC #146)",
+          "one_liner": "Combine a hash map (key -> node) with a doubly linked list with sentinel head/tail to achieve O(1) get, O(1) put, and O(1) eviction.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #146 \u00b7 LRU Cache (HashMap + Doubly Linked List)",
+              "url": "https://leetcode.com/problems/lru-cache/"
+            }
+          ],
+          "youtube_id": "T3Qqz6CVTsI",
+          "youtube_url": "https://www.youtube.com/shorts/T3Qqz6CVTsI"
+        },
+        {
+          "reel_id": "binary-search-L1-v1",
+          "concept_id": "binary-search",
+          "concept_title": "Binary Search (LC #704)",
+          "one_liner": "Maintain a strict closed interval [lo, hi] and halve the search space every step to locate target in O(log n) time with zero off-by-one bugs.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #704 \u00b7 Binary Search (Closed Interval Invariant)",
+              "url": "https://leetcode.com/problems/binary-search/"
+            }
+          ],
+          "youtube_id": "Wp2Whci5Zcs",
+          "youtube_url": "https://www.youtube.com/shorts/Wp2Whci5Zcs"
+        },
+        {
+          "reel_id": "find-minimum-in-rotated-sorted-array-L1-v1",
+          "concept_id": "find-minimum-in-rotated-sorted-array",
+          "concept_title": "Find Minimum in Rotated Sorted Array (LC #153)",
+          "one_liner": "Compare nums[mid] against nums[hi] to discard the sorted half that cannot hold the rotation pivot in O(log n) time.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #153 \u00b7 Find Minimum in Rotated Sorted Array",
+              "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+            }
+          ],
+          "youtube_id": "vq531NX0vIY",
+          "youtube_url": "https://www.youtube.com/shorts/vq531NX0vIY"
+        },
+        {
+          "reel_id": "koko-eating-bananas-L1-v1",
+          "concept_id": "koko-eating-bananas",
+          "concept_title": "Koko Eating Bananas (LC #875)",
+          "one_liner": "Binary search over the monotonic answer space [1, max(piles)] to find the minimum eating speed k that finishes within h hours in O(n log M).",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #875 \u00b7 Koko Eating Bananas (Binary Search on Answer)",
+              "url": "https://leetcode.com/problems/koko-eating-bananas/"
+            }
+          ],
+          "youtube_id": "e2vA1IU3X-4",
+          "youtube_url": "https://www.youtube.com/shorts/e2vA1IU3X-4"
+        },
+        {
+          "reel_id": "search-a-2d-matrix-L1-v1",
+          "concept_id": "search-a-2d-matrix",
+          "concept_title": "Search a 2D Matrix (LC #74)",
+          "one_liner": "Treat a globally sorted m\u00d7n matrix as a single virtual 1D sorted array using divmod(mid, cols) to search in O(log(m\u00b7n)) time.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #74 \u00b7 Search a 2D Matrix (Virtual 1D Binary Search)",
+              "url": "https://leetcode.com/problems/search-a-2d-matrix/"
+            }
+          ],
+          "youtube_id": "y4rAEpZXztk",
+          "youtube_url": "https://www.youtube.com/shorts/y4rAEpZXztk"
+        },
+        {
+          "reel_id": "search-in-rotated-sorted-array-L1-v1",
+          "concept_id": "search-in-rotated-sorted-array",
+          "concept_title": "Search in Rotated Sorted Array (LC #33)",
+          "one_liner": "At every midpoint, one half is guaranteed sorted; check whether target lies inside that sorted half to cut the search space cleanly in O(log n).",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #33 \u00b7 Search in Rotated Sorted Array",
+              "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+            }
+          ],
+          "youtube_id": "xckMtVFnKJY",
+          "youtube_url": "https://www.youtube.com/shorts/xckMtVFnKJY"
+        }
+      ],
+      "reels_paper_only": [
+        {
+          "reel_id": "reverse-linked-list-L1-v1",
+          "concept_id": "reverse-linked-list",
+          "concept_title": "Reverse Linked List (LC #206)",
+          "one_liner": "Walk three pointers (prev, curr, nxt) down the list, flipping each next arrow backward in place in O(n) time and O(1) space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #206 \u00b7 Reverse Linked List (3-Pointer Rewire)",
+              "url": "https://leetcode.com/problems/reverse-linked-list/"
+            }
+          ],
+          "youtube_id": "EkpqlmuaaE0",
+          "youtube_url": "https://www.youtube.com/shorts/EkpqlmuaaE0"
+        },
+        {
+          "reel_id": "linked-list-cycle-L1-v1",
+          "concept_id": "linked-list-cycle",
+          "concept_title": "Linked List Cycle (LC #141)",
+          "one_liner": "Advance slow by one step and fast by two steps (Floyd's tortoise and hare); if a cycle exists they must collide in O(n) time and O(1) space.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #141 \u00b7 Linked List Cycle (Floyd's Tortoise & Hare)",
+              "url": "https://leetcode.com/problems/linked-list-cycle/"
+            }
+          ],
+          "youtube_id": "1IEqLwptZBQ",
+          "youtube_url": "https://www.youtube.com/shorts/1IEqLwptZBQ"
+        },
+        {
+          "reel_id": "merge-two-sorted-lists-L1-v1",
+          "concept_id": "merge-two-sorted-lists",
+          "concept_title": "Merge Two Sorted Lists (LC #21)",
+          "one_liner": "Use a dummy head node and repeatedly attach the smaller front node from list1 or list2, then splice the remaining tail in O(n + m) time.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #21 \u00b7 Merge Two Sorted Lists (Dummy Head Pattern)",
+              "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+            }
+          ],
+          "youtube_id": "ayzpQWrcB-E",
+          "youtube_url": "https://www.youtube.com/shorts/ayzpQWrcB-E"
+        },
+        {
+          "reel_id": "lru-cache-L1-v1",
+          "concept_id": "lru-cache",
+          "concept_title": "LRU Cache (LC #146)",
+          "one_liner": "Combine a hash map (key -> node) with a doubly linked list with sentinel head/tail to achieve O(1) get, O(1) put, and O(1) eviction.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #146 \u00b7 LRU Cache (HashMap + Doubly Linked List)",
+              "url": "https://leetcode.com/problems/lru-cache/"
+            }
+          ],
+          "youtube_id": "T3Qqz6CVTsI",
+          "youtube_url": "https://www.youtube.com/shorts/T3Qqz6CVTsI"
+        },
+        {
+          "reel_id": "binary-search-L1-v1",
+          "concept_id": "binary-search",
+          "concept_title": "Binary Search (LC #704)",
+          "one_liner": "Maintain a strict closed interval [lo, hi] and halve the search space every step to locate target in O(log n) time with zero off-by-one bugs.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #704 \u00b7 Binary Search (Closed Interval Invariant)",
+              "url": "https://leetcode.com/problems/binary-search/"
+            }
+          ],
+          "youtube_id": "Wp2Whci5Zcs",
+          "youtube_url": "https://www.youtube.com/shorts/Wp2Whci5Zcs"
+        },
+        {
+          "reel_id": "find-minimum-in-rotated-sorted-array-L1-v1",
+          "concept_id": "find-minimum-in-rotated-sorted-array",
+          "concept_title": "Find Minimum in Rotated Sorted Array (LC #153)",
+          "one_liner": "Compare nums[mid] against nums[hi] to discard the sorted half that cannot hold the rotation pivot in O(log n) time.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #153 \u00b7 Find Minimum in Rotated Sorted Array",
+              "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+            }
+          ],
+          "youtube_id": "vq531NX0vIY",
+          "youtube_url": "https://www.youtube.com/shorts/vq531NX0vIY"
+        },
+        {
+          "reel_id": "koko-eating-bananas-L1-v1",
+          "concept_id": "koko-eating-bananas",
+          "concept_title": "Koko Eating Bananas (LC #875)",
+          "one_liner": "Binary search over the monotonic answer space [1, max(piles)] to find the minimum eating speed k that finishes within h hours in O(n log M).",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #875 \u00b7 Koko Eating Bananas (Binary Search on Answer)",
+              "url": "https://leetcode.com/problems/koko-eating-bananas/"
+            }
+          ],
+          "youtube_id": "e2vA1IU3X-4",
+          "youtube_url": "https://www.youtube.com/shorts/e2vA1IU3X-4"
+        },
+        {
+          "reel_id": "search-a-2d-matrix-L1-v1",
+          "concept_id": "search-a-2d-matrix",
+          "concept_title": "Search a 2D Matrix (LC #74)",
+          "one_liner": "Treat a globally sorted m\u00d7n matrix as a single virtual 1D sorted array using divmod(mid, cols) to search in O(log(m\u00b7n)) time.",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #74 \u00b7 Search a 2D Matrix (Virtual 1D Binary Search)",
+              "url": "https://leetcode.com/problems/search-a-2d-matrix/"
+            }
+          ],
+          "youtube_id": "y4rAEpZXztk",
+          "youtube_url": "https://www.youtube.com/shorts/y4rAEpZXztk"
+        },
+        {
+          "reel_id": "search-in-rotated-sorted-array-L1-v1",
+          "concept_id": "search-in-rotated-sorted-array",
+          "concept_title": "Search in Rotated Sorted Array (LC #33)",
+          "one_liner": "At every midpoint, one half is guaranteed sorted; check whether target lies inside that sorted half to cut the search space cleanly in O(log n).",
+          "tier": "L1",
+          "target_duration_sec": 85,
+          "credits": [
+            {
+              "source_id": "dsa-phase1-week03",
+              "display_text": "LeetCode #33 \u00b7 Search in Rotated Sorted Array",
+              "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+            }
+          ],
+          "youtube_id": "xckMtVFnKJY",
+          "youtube_url": "https://www.youtube.com/shorts/xckMtVFnKJY"
+        }
+      ]
+    },
     {
       "id": "dsa-phase1-week02",
       "type": "article",
